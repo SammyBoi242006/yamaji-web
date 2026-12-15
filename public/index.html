@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yamaji — Learn Japanese, one day at a time</title>
+  <meta name="description" content="Study Japanese with guided N5 lessons, daily reviews and JLPT practice from N5 to N1. Try a short kanji lesson in your browser.">
+  <link rel="canonical" href="https://yamaji.app/">
+  <link rel="icon" href="/icon.png">
+  <meta property="og:image" content="https://yamaji.app/yamaji-dusk.png">
+  <link rel="preload" as="image" href="yamaji-dusk.png">
+  <script defer src="scene.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <div class="hero" id="top">
+    <div class="landscape" aria-hidden="true"></div>
+    <header class="wrap">
+      <a href="#top" class="brand"><img src="icon.png" alt="">Yamaji</a>
+      <nav><a href="#features">Features</a><a href="#library">Study library</a><a href="#faq">FAQ</a></nav>
+      <a class="contact" href="mailto:alexandertheconqueror06@gmail.com?subject=Yamaji">Contact us</a>
+    </header>
+    <main class="wrap">
+      <h1>Learn <em>Japanese</em></h1>
+      <p>Guided lessons, daily reviews, and JLPT practice from N5 to N1.</p>
+      <button id="try">Try a lesson</button>
+    </main>
+    <div class="scene-controls wrap">
+      <button id="sound" aria-pressed="false"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button>
+      <div><b lang="ja">山道</b> Mountain path</div>
+    </div>
+  </div>
+  <section id="library" aria-label="Study library">
+    <h2>Study library</h2>
+    <dl class="wrap">
+      <div><dt>Kanji</dt><dd>2,680</dd></div>
+      <div><dt>Vocabulary words</dt><dd>7,811</dd></div>
+      <div><dt>Grammar patterns</dt><dd>526</dd></div>
+      <div><dt>Radicals</dt><dd>214</dd></div>
+    </dl>
+  </section>
+  <section class="wrap split" id="features">
+    <div class="study">
+      <div class="label">N5 · Kanji practice</div>
+      <div id="glyph" lang="ja">山</div>
+      <p id="reading" aria-live="polite">やま · Mountain</p>
+      <div id="choices" aria-label="Choose a kanji">
+        <button aria-pressed="true">山</button>
+        <button aria-pressed="false">川</button>
+        <button aria-pressed="false">木</button>
+      </div>
+    </div>
+    <div>
+      <h2>Inside Yamaji</h2>
+      <h3>Start with the basics</h3>
+      <p>Follow the N5 course from your first kana to everyday conversations. Listen to Japanese, record your voice, and play it back.</p>
+      <h3>Review at the right time</h3>
+      <p>Smart Learning uses your answers to schedule reviews. Miss a reading and you’ll see it again sooner.</p>
+      <h3>Practice for the JLPT</h3>
+      <p>Choose your level and mix kanji, vocabulary, and grammar in a quiz. Take a timed mock test and see how you scored in each section.</p>
+    </div>
+  </section>
+  <section class="wrap split" id="faq">
+    <h2>Common questions</h2>
+    <div>
+      <details><summary>Where can I download Yamaji?</summary><p>Yamaji is in development for Android and iOS. Try a short lesson here in your browser.</p><button id="sample">Try a lesson</button></details>
+      <details><summary>Can I start with no Japanese?</summary><p>Yes. Start with hiragana and katakana. The study cards show how to draw each character, stroke by stroke.</p></details>
+      <details><summary>Which JLPT levels does Yamaji cover?</summary><p>The guided course starts at N5. The library and practice tools cover N5 through N1. Yamaji is independent, and its level groupings are estimates for study.</p></details>
+      <details><summary>How can I track my progress?</summary><p>Check your study streak, time spent practicing, and accuracy by subject. Your journal keeps a dated history of completed sessions on your device.</p></details>
+    </div>
+  </section>
+  <footer class="wrap">
+    <a href="#top" class="brand"><img src="icon.png" alt="">Yamaji</a>
+    <a href="https://privacy-policy.yamaji.app/">Privacy policy</a>
+    <a href="https://tos.yamaji.app/">Terms of use</a>
+    <a href="mailto:alexandertheconqueror06@gmail.com">Support</a>
+  </footer>
+  <dialog aria-labelledby="question">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <div class="label" id="step"></div>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="character" lang="ja"></div>
+    <div id="answers"></div>
+    <p role="status"></p>
+    <button id="next">Next</button>
+  </dialog>
+</body>
+</html>
