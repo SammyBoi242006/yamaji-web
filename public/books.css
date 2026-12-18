@@ -100,20 +100,25 @@ body:has(#books-detail[open]) { overflow:hidden }
 #books-detail { position:fixed; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; border-radius:0; padding:0; text-align:left; overflow:hidden; background:transparent }
 .books-sheet { height:100%; overflow:auto; overscroll-behavior:contain; background:#f7f3ea }
 .paper-roll {
-  display:none; position:absolute; left:0; top:0; height:100%; width:clamp(22px,3vw,48px);
-  border-radius:12% / 1%; pointer-events:none;
-  background:linear-gradient(90deg,#977348,#e5cda3 12%,#fff9eb 42%,#f3e7d3 65%,#b4986d);
-  box-shadow:0 0 18px #442b1538,0 6px 8px #43270e24;
+  display:none; position:absolute; left:0; top:0; height:100%; width:clamp(17px,2.35vw,40px);
+  border-radius:35% / 5px; pointer-events:none;
+  background:repeating-linear-gradient(0deg,#75451b08 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#93734c,#dcc6a0 9%,#fdf3d9 28%,#fffaf0 42%,#efe2c8 69%,#b69b71 94%,#92744f);
+  box-shadow:-5px 5px 16px #381f1030,4px 1px 4px #43270e18;
 }
 .paper-roll::before {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(#67412b 0.8%,#c49851 0.8% 1.3%,transparent 1.3% 98.7%,#c49851 98.7% 99.2%,#67412b 99.2%);
+  background:linear-gradient(#53341e 7px,#d3a758 7px 10px,transparent 10px calc(100% - 10px),#d3a758 calc(100% - 10px) calc(100% - 7px),#53341e calc(100% - 7px));
   mix-blend-mode:multiply; border-radius:inherit;
 }
+.paper-roll::after {
+  content:""; position:absolute; inset:1% -180% 1% 99%;
+  background:linear-gradient(90deg,#60422147,#88653112 48%,transparent);
+}
 #books-detail.turning .paper-roll { display:block }
-.turning .books-sheet { pointer-events:none; overflow:hidden }
+.turning .books-sheet { pointer-events:none; touch-action:none }
 .turning .books-page .books-art { visibility:hidden }
-.books-art.travelling { position:absolute; pointer-events:none; z-index:2; margin:0 }
+.books-art.travelling { position:absolute; pointer-events:none; z-index:2; margin:0; will-change:transform }
 .book.in-flight { visibility:hidden }
 #books-detail::backdrop { background:transparent }
 .close-books { top:28px; right:4%; position:fixed; z-index:3; font-size:28px }

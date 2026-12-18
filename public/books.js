@@ -53,7 +53,7 @@
   const media=matchMedia('(prefers-reduced-motion:reduce)');
   const mod=(n,k=lessons.length)=>(n%k+k)%k;
   let s=0,target=0,selected=-1,step,height,raf=0,last=0,drag=null,hover=null;
-  let glide=null;
+  let snap,glide=null;
   let tilt=0,lean=0,skipClick=false,ready=false,active;
   const items=Array.from({length:lessons.length*2},(_,v)=>{
     const i=v%lessons.length;
@@ -187,6 +187,15 @@
     const first=i*size;
     move(first+Math.round((s-first)/lessons.length)*lessons.length);
   });
+  function followLevel(){
+    const tab=tabs.find(button=>'#'+button.id===location.hash);
+    if(tab) tab.click();
+  }
+  window.addEventListener('hashchange',followLevel);
+  followLevel();
+  document.querySelectorAll('.footer a[href^="#jlpt-"]').forEach(link=>{
+    link.addEventListener('click',()=>{if(link.hash===location.hash) followLevel()});
+  });
   section.querySelector('.back-book').onclick=()=>move(Math.round(target)-1);
   section.querySelector('.next-book').onclick=()=>move(Math.round(target)+1);
   section.addEventListener('keydown',e=>{
@@ -223,7 +232,6 @@
   }
   window.addEventListener('pointerup',release);
   window.addEventListener('pointercancel',release);
-  let snap;
   shelf.addEventListener('wheel',e=>{
     if(e.ctrlKey || (!e.shiftKey && Math.abs(e.deltaY)>=Math.abs(e.deltaX))) return;
     e.preventDefault();
@@ -290,7 +298,7 @@
     }
     show(0);
   }
-  function lesson(i,delay){
+  function lesson(i,opening=false){
     const [,,term,reading,note,sentence,meaning]=lessons[i];
     const kind=i%size;
     audio.pause();
@@ -316,13 +324,13 @@
       span.style.display='block';
       span.textContent=text;
       modal.querySelector(selector).replaceChildren(span);
-      if(!media.matches) span.animate([{transform:'translateY(110%)'},{transform:'none'}],
-        {duration:510,delay:delay+45*j,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+      if(!opening && !media.matches) span.animate([{transform:'translateY(110%)'},{transform:'none'}],
+        {duration:420,delay:35*j,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
     });
     bindBook(art,i);
     sheet.scrollTop=0;
-    if(!media.matches && !delay) art.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
-      {duration:720,delay:delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+    if(!opening && !media.matches) art.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+      {duration:520,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
   }
   const sheet=modal.querySelector('.books-sheet');
   const rolls=[...modal.querySelectorAll('.paper-roll')];
@@ -354,45 +362,67 @@
     modal.classList.add('turning');
     book.classList.add('in-flight');
 
+    const duration=960;
+    const closingRate=-1.24;
     const animations=[];
     function play(node,frames){
-      const a=node.animate(frames,{duration:1000,fill:'both'});
+      const a=node.animate(frames,{duration,fill:'both'});
       animations.push(a);
       return a;
     }
-    const edges=[[],[]], mask=[];
+    const edges=[[],[]], mask=[], path=[];
     const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
     const radius=rolls[0].offsetWidth/2;
-    for(let j=0;j<=40;j++){
-      const t=j/40;
-      const spread=smooth((t-.14)/.79);
-      const rise=smooth((t-.06)/.67);
-      const left=cx-(cx+radius*3)*spread;
-      const right=cx+(width-cx+radius*3)*spread;
-      const top=(cy-source.height*.43)*(1-rise);
-      const bottom=(height-cy-source.height*.43)*(1-rise);
-      mask.push({clipPath:'inset('+[top,width-right,bottom,left].join('px ')+'px)'});
-      [left,right].forEach((x,k)=>{
-        const y=(top-bottom)/2;
+    // Keep the paper seam and its shadow attached to each roller.
+    // The cover follows a shallow arc and settles as the paper flattens.
+    for(let j=0;j<=60;j++){
+      const t=j/60;
+      const spread=smooth((t-.10)/.74);
+      const rise=smooth((t-.06)/.57);
+      const travel=smooth((t-.16)/.72);
+      const lift=smooth(t/.27)*(1-travel);
+      const arc=Math.sin(Math.PI*travel);
+      const x=dx*(1-travel);
+      const y=dy*(1-travel)-Math.min(24,height*.027)*lift-height*.036*arc;
+      const rotation=angle*(1-smooth(t/.52))+1.3*arc;
+      const zoom=scale+(1-scale)*travel+.075*scale*lift+.028*arc;
+      path.push({transform:'translate('+x+'px,'+y+'px) rotate('+rotation+'deg) scale('+zoom+')'});
+
+      const left=cx-(cx+radius*5)*spread;
+      const right=cx+(width-cx+radius*5)*spread;
+      const top=(cy-source.height*.42)*(1-rise)-height*.025*rise;
+      const bottom=(height-cy-source.height*.42)*(1-rise)-height*.025*rise;
+      mask.push({clipPath:'inset('+[top,width-right,bottom,left].join('px ')+'px round 4px)'});
+      [left,right].forEach((edge,k)=>{
         const sy=(height-top-bottom)/height;
-        const sx=(1-.48*spread)*(k?-1:1);
-        edges[k].push({transform:'translate('+(x-radius)+'px,'+y+'px) scale('+sx+','+sy+')'});
+        const sx=Math.sqrt(1-.74*spread)*(k?-1:1);
+        edges[k].push({transform:'translate('+(edge-radius)+'px,'+(top-bottom)/2+'px) scale('+sx+','+sy+')'});
       });
     }
     const main=play(sheet,mask);
+    play(modal,[{backgroundColor:'transparent'},{offset:.42,backgroundColor:'#26180936'},{backgroundColor:'#26180936'}]);
     rolls.forEach((roll,k)=>play(roll,edges[k]));
-    play(cover,[
-      {transform:'translate('+dx+'px,'+dy+'px) rotate('+angle+'deg) scale('+scale+')',easing:'cubic-bezier(.25,.65,.45,1)'},
-      {offset:.23,transform:'translate('+dx+'px,'+(dy-22)+'px) rotate(-1.5deg) scale('+(scale*1.12)+')',easing:'cubic-bezier(.48,0,.25,1)'},
-      {offset:.88,transform:'translate(0px,-3px) rotate(0deg) scale(1.008)',easing:'ease-out'},
-      {transform:'translate(0px,0px) rotate(0deg) scale(1)'}
-    ]);
-    play(closeButton,[{scale:'0'},{scale:'0',offset:.73},{scale:'1'}]);
-    play(modal.querySelector('.books-copy'),[
-      {clipPath:'inset(0 0 100% 0)'},{offset:.38,clipPath:'inset(0 0 100% 0)'},
-      {offset:.85,clipPath:'inset(0 0 0% 0)'},{clipPath:'inset(0 0 0% 0)'}
-    ]);
-    flight=animations;
+    play(cover,path);
+    play(closeButton,[{scale:'0'},{scale:'0',offset:.72,easing:'ease-out'},{scale:'1'}]);
+    // Give headings, body copy and controls the same reversible clock.
+    const rows=modal.querySelectorAll('.books-copy > :not([hidden])');
+    rows.forEach((row,i)=>{
+      if(row.matches('.another')){
+        play(row,[{scale:'0'},{scale:'0',offset:.75,easing:'cubic-bezier(.22,.85,.35,1)'},{scale:'1'}]);
+        return;
+      }
+      const start=.48+.038*i;
+      const hidden={clipPath:'inset(0 0 100% 0)',transform:'translateY(16px)'};
+      const shown={clipPath:'inset(-8px)',transform:'translateY(0)'};
+      play(row,[hidden,{...hidden,offset:start,easing:'cubic-bezier(.2,.7,.3,1)'},
+        {...shown,offset:start+.32},shown]);
+    });
+    flight=()=>{
+      animations.forEach(a=>{
+        if(a.currentTime===0) a.currentTime=1;
+        a.playbackRate=closingRate;
+      });
+    };
     main.onfinish=()=>{
       animations.forEach(a=>a.cancel());
       cover.remove();
@@ -401,7 +431,10 @@
       flight=null;
       if(closing) finishClose();
     };
-    if(reverse) animations.forEach(a=>{a.currentTime=1000;a.playbackRate=-1.32});
+    if(reverse){
+      animations.forEach(a=>a.currentTime=duration);
+      flight();
+    }
   }
   function openDetail(){
     if(!active || modal.open) return;
@@ -410,7 +443,7 @@
     if(raf) cancelAnimationFrame(raf);
     render(performance.now());
     modal.showModal();
-    lesson(active.i,420);
+    lesson(active.i,true);
     paper(false);
   }
   function finishClose(){
@@ -422,7 +455,7 @@
     closing=true;
     audio.pause();
     if(flight){
-      flight.forEach(a=>{a.playbackRate=-1.32});
+      flight();
     } else {
       sheet.getAnimations({subtree:true}).forEach(a=>a.cancel());
       paper(true);
@@ -435,6 +468,6 @@
     if(closing || flight) return;
     s=Math.round(target)+1;
     move(s);
-    lesson(mod(s),0);
+    lesson(mod(s));
   };
 })();

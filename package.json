@@ -1,0 +1,30 @@
+{
+  "name": "yamaji-web",
+  "version": "1.0.0",
+  "description": "Yamaji landing page and waitlist",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node tests/local.mjs",
+    "check": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SammyBoi242006/yamaji-web.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/SammyBoi242006/yamaji-web/issues"
+  },
+  "homepage": "https://github.com/SammyBoi242006/yamaji-web#readme",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260310.1",
+    "@electric-sql/pglite": "^0.3.15",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.65.0"
+  },
+  "private": true
+}

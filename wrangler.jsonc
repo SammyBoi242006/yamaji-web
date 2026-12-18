@@ -1,7 +1,15 @@
-{
+﻿{
   "name": "yamaji-home",
+  "main": "server/index.ts",
   "compatibility_date": "2026-01-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*","/admin","/admin/*"] },
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "APP_URL": "https://yamaji.app",
+    "SUPABASE_URL": "https://qlfpnxmdoculqfrayort.supabase.co",
+    "EMAIL_DELIVERY_MODE": "resend",
+    "WAITLIST_ENABLED": "false"
+  },
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "yamaji.app/*", "zone_name": "yamaji.app" }]

@@ -1,0 +1,73 @@
+﻿@font-face { font-family:YamajiItalic; src:url(italic.woff2) format("woff2"); font-style:italic; font-display:swap }
+#journey { height:285svh; color:#fff7e8; background:#151311; --peach:#ff9d76 }
+.journey-stage {
+  height:100svh; position:sticky; top:0; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse at 73% 48%,#341b16,transparent 51%),#141211;
+}
+.journey-art { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1 }
+.journey-chapters { position:absolute; top:48%; left:7%; width:48%; translate:0 -50% }
+.journey-chapters h2 { font-size:min(6vw,11svh); line-height:1.04; letter-spacing:-.067em; font-weight:650 }
+.journey-chapters em { font:italic 1.24em/.9 YamajiItalic,serif; color:var(--peach); letter-spacing:-.045em }
+.journey-chapters p { font-size:clamp(16px,1.35vw,24px); max-width:22em; margin:1.7em 0 0; color:#e5d9ce; line-height:1.6 }
+#journey button { color:inherit; font-weight:600; background:transparent; border:1px solid #fff6e777; border-radius:60px; padding:.8em 1.5em }
+#journey button:enabled:hover { background:#fff2 }
+#journey .phrase-play { display:flex; align-items:center; gap:13px; margin-top:2em; border-color:var(--peach); color:var(--peach) }
+.phrase-play::before { content:""; width:12px; height:14px; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%) }
+.phrase-play.playing::before { clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%) }
+.lesson-faces {
+  position:absolute; top:48%; left:74%; translate:-50% -50%; text-align:center;
+  width: min(45vw,80svh); font-size:min(45vw,80svh);
+}
+.spoken-line { position:absolute; width:100%; bottom:.21em }
+.spoken-line [lang] { font:normal .066em/1.4 serif; letter-spacing:.03em }
+.spoken-line rt { font-size:.45em }
+.spoken-line p { color:#ffccaa; font-size:max(13px,.028em); margin:.55em auto 0 }
+.peak-reading { position:absolute; width:100%; bottom:1.68em; font:normal .16em/1 serif }
+.peak-reading span { display:block; font-size:.35em; letter-spacing:.3em; padding-left:.3em; margin-top:.55em }
+.lesson-kicker { font-size:max(11px,.022em); color:var(--peach); font-weight:700; text-transform:uppercase; letter-spacing:.14em }
+.test-prompt { font-size:max(.044em,17px); max-width:12em; margin:.9em auto; line-height:1.35; text-wrap:balance; font-weight:600 }
+.test-options { display:flex; justify-content:center; gap:.018em }
+#journey .test-options button { font-size:max(14px,.033em); padding:.45em .74em; font-weight:500 }
+#journey .test-options button:disabled { cursor:default; transition:none }
+#journey .test-options .correct { background:#d9eec8; color:#132112 }
+#journey .test-options .incorrect { background:#b93622 }
+.test-note { margin:1em auto 0; font-size:max(13px,.026em) }
+.test-note:empty { display:none }
+#journey .test-note button { display:block; margin:.7em auto 0; padding:.52em 1em; color:var(--peach); font-size:inherit }
+.journey-steps { position:absolute; bottom:7svh; left:7%; display:flex; gap:1.5em }
+#journey .journey-steps button {
+  color:#b6aba3; position:relative; font-size:clamp(12px,1vw,16px);
+  padding:12px 0; border:0; border-radius:0; background:none; letter-spacing:.1em; text-transform:uppercase;
+}
+#journey .journey-steps button:is([aria-pressed=true],:hover) { color:var(--peach); background:none }
+.journey-steps button::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:currentColor; transform:scaleX(.24); transform-origin:left; transition:transform .4s }
+.journey-steps [aria-pressed=true]::before { transform:scaleX(1) }
+@media(max-aspect-ratio: 11/10) {
+  .journey-stage { background:radial-gradient(ellipse at 50% 64%,#341b16,transparent 58%),#141211 }
+  .journey-chapters { top:6%; left:4%; width:92%; translate:none; text-align:center }
+  .journey-chapters h2 { font-size:min(11vw,6.8svh) }
+  .journey-chapters p { font-size:clamp(14px,1.92svh,21px); margin:1.15em auto 0; line-height:1.45 }
+  #journey .phrase-play { font-size:14px; margin:1.1em auto 0; padding:.6em 1.2em }
+  .lesson-faces { left:50%; top:64%; font-size:min(94vw,51svh); width:94% }
+  .spoken-line { bottom:.195em }
+  .spoken-line p { font-size:clamp(12px,1.6svh,19px) }
+  .peak-reading { bottom:1.68em }
+  .journey-steps { left:50%; translate:-50%; bottom:2svh }
+}
+@media (max-height:610px) {
+  #journey { height:auto }
+  .journey-stage { height:max(100svh,500px); position:relative }
+  .journey-chapters h2 { font-size:min(6vw,54px) }
+  .lesson-faces { font-size: min(45vw,410px) }
+  .journey-chapters p { font-size:14px }
+  .journey-steps { bottom:2% }
+}
+@media (max-height:610px) and (max-aspect-ratio:11/10) {
+  .journey-stage { height:690px }
+  .journey-chapters h2 { font-size:10vw }
+  .lesson-faces { font-size:min(94vw,350px) }
+}
+@media(prefers-reduced-motion:reduce) {
+  #journey { height:auto }
+  .journey-stage { position:relative }
+}
