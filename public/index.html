@@ -8,27 +8,68 @@
   <link rel="canonical" href="https://yamaji.app/">
   <link rel="icon" href="/icon.png">
   <meta property="og:image" content="https://yamaji.app/yamaji-dusk.png">
-  <link rel="preload" as="image" href="yamaji-dusk.png">
+  <link rel="preload" as="image" href="frames/001.jpg">
+  <link rel="preload" as="font" href="jakarta.woff2" type="font/woff2" crossorigin>
   <script defer src="scene.js"></script>
   <link rel="stylesheet" href="style.css">
   <script defer src="lesson.js"></script>
 </head>
 <body>
-  <div class="hero" id="top">
-    <div class="landscape" aria-hidden="true"></div>
+  <div id="top"><div class="hero">
+    <div class="landscape" aria-hidden="true">
+      <div class="sun"></div>
+      <canvas id="hills" width="2200" height="680"></canvas>
+      <div class="display"><span>YAM</span><span>AJI</span></div>
+      <div class="tower"><canvas id="pagoda" width="1000" height="720"></canvas></div>
+      <div class="signature" lang="ja">日本語の旅<span>山道</span></div>
+      <canvas id="grain" width="1900" height="1100"></canvas>
+    </div>
     <header class="wrap">
       <a href="#top" class="brand"><img src="icon.png" alt="">Yamaji</a>
       <nav><a href="#features">Features</a><a href="#library">Study library</a><a href="#faq">FAQ</a></nav>
-      <a class="contact" href="mailto:alexandertheconqueror06@gmail.com?subject=Yamaji">Contact us</a>
+      <a class="contact" href="mailto:alexandertheconqueror06@gmail.com?subject=Yamaji">Contact us <span aria-hidden="true">↗</span></a>
+      <button id="menu" aria-label="Menu" aria-expanded="false"></button>
     </header>
-    <main class="wrap">
-      <h1>Learn <em>Japanese</em></h1>
-      <p>Guided lessons, daily reviews, and JLPT practice from N5 to N1.</p>
-      <button id="try">Try a lesson</button>
+    <main>
+      <div class="intro">
+        <h1>Learn Japanese, <br>one day at a time.</h1>
+        <button id="try">Try a lesson <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="annotations">
+        <article>
+          <h2>Guided lessons</h2>
+          <p>Start with kana and build up to everyday conversations in the N5 course.</p>
+        </article>
+        <article>
+          <h2>Speaking practice</h2>
+          <p>Listen to a phrase, record your voice and play it back to compare.</p>
+        </article>
+        <article>
+          <h2>Kanji by radical</h2>
+          <p>Spot the smaller shapes that make up a new character.</p>
+        </article>
+        <article>
+          <h2>Daily reviews</h2>
+          <p>Miss a reading and Yamaji brings it back sooner for another try.</p>
+        </article>
+        <article>
+          <h2>JLPT practice</h2>
+          <p>Choose N5 through N1 and mix vocabulary, grammar and kanji in a quiz.</p>
+        </article>
+        <article>
+          <h2>Progress journal</h2>
+          <p>Check your streak, time spent studying and accuracy by subject.</p>
+        </article>
+      </div>
+      <svg class="leaders" aria-hidden="true"></svg>
     </main>
     <div class="scene-controls wrap">
       <button id="sound" aria-pressed="false"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button>
-      <div><b lang="ja">山道</b> Mountain path</div>
+      <button class="explore"><span aria-hidden="true">↓</span> Scroll to explore</button>
+      <div class="steps">
+        <span id="current">01</span><i></i><span id="total">04</span>
+      </div>
+    </div>
     </div>
   </div>
   <section id="library" aria-label="Study library">
@@ -68,6 +109,13 @@
       <details><summary>Can I start with no Japanese?</summary><p>Yes. Start with hiragana and katakana. The study cards show how to draw each character, stroke by stroke.</p></details>
       <details><summary>Which JLPT levels does Yamaji cover?</summary><p>The guided course starts at N5. The library and practice tools cover N5 through N1. Yamaji is independent, and its level groupings are estimates for study.</p></details>
       <details><summary>How can I track my progress?</summary><p>Check your study streak, time spent practicing, and accuracy by subject. Your journal keeps a dated history of completed sessions on your device.</p></details>
+    </div>
+  </section>
+  <section class="closing">
+    <div class="wrap">
+      <h2>Remember <span lang="ja">山</span>?</h2>
+      <p>Test yourself on three kanji from the study cards.</p>
+      <button id="practice">Take the quiz <span aria-hidden="true">→</span></button>
     </div>
   </section>
   <footer class="wrap">

@@ -49,6 +49,7 @@ function start() {
 
 document.querySelector('#try').onclick = start;
 document.querySelector('#sample').onclick = start;
+document.querySelector('#practice').onclick = start;
 next.onclick = () => {
   index++;
   if (index < cards.length) return showCard();
@@ -67,6 +68,12 @@ choices.forEach((choice, position) => {
   choice.onclick = () => {
     const [symbol, reading, meaning] = cards[position];
     document.querySelector('#glyph').textContent = symbol;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('#glyph').animate([
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 280, easing: 'ease-out' });
+    }
     document.querySelector('#reading').textContent = reading + ' · ' + meaning;
     for (const item of choices) item.setAttribute('aria-pressed', item === choice);
   };
