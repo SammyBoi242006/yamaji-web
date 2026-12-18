@@ -12,6 +12,7 @@
   <link rel="preload" as="font" href="jakarta.woff2" type="font/woff2" crossorigin>
   <script defer src="scene.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tea.css">
   <script defer src="lesson.js"></script>
 </head>
 <body>
@@ -66,12 +67,33 @@
     <div class="scene-controls wrap">
       <button id="sound" aria-pressed="false"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button>
       <button class="explore"><span aria-hidden="true">↓</span> Scroll to explore</button>
-      <div class="steps">
-        <span id="current">01</span><i></i><span id="total">04</span>
-      </div>
     </div>
     </div>
   </div>
+  <section id="tea" aria-labelledby="tea-heading">
+    <div class="tea-intro">
+      <h2 id="tea-heading">Read the tea labels</h2>
+      <p>Choose a tin to learn its name and order it in Japanese.</p>
+      <div class="seasons" role="group" aria-label="Jump to a season">
+        <i></i>
+        <button>Spring <span lang="ja">春</span></button>
+        <button>Summer <span lang="ja">夏</span></button>
+        <button>Autumn <span lang="ja">秋</span></button>
+        <button>Winter <span lang="ja">冬</span></button>
+      </div>
+    </div>
+    <div class="tea-carousel" role="group" aria-label="Tea shelf" aria-roledescription="carousel">
+      <div class="shelf"></div>
+      <button class="open-tin" aria-label="Open selected lesson">↗</button>
+      <div class="tea-caption" aria-live="polite" aria-atomic="true">
+        <div class="tea-name"></div>
+        <div class="tea-reading"></div>
+      </div>
+      <button class="back-tin" aria-label="Previous tea">←</button>
+      <button class="next-tin" aria-label="Next tea">→</button>
+    </div>
+    <span class="tea-cursor" aria-hidden="true">Open<br>開く</span>
+  </section>
   <section id="library" aria-label="Study library">
     <h2>Study library</h2>
     <dl class="wrap">
@@ -133,5 +155,41 @@
     <p role="status"></p>
     <button id="next">Next</button>
   </dialog>
+  <dialog id="tea-detail" aria-labelledby="tea-title">
+    <button class="close-tea" aria-label="Close tea lesson">×</button>
+    <div class="tea-page">
+      <svg class="tea-art" aria-hidden="true" viewBox="0 0 474 1247">
+        <defs>
+          <filter id="ink-edge" x="-50%" y="-50%" width="200%" height="200%">
+            <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/>
+            <feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <mask id="ink">
+            <g fill="white" filter="url(#ink-edge)">
+              <circle cx="150" cy="457"/><circle cx="340" cy="831"/>
+              <circle cx="250" cy="166"/><circle cx="90" cy="1053"/>
+              <circle cx="400" cy="346"/><circle cx="260" cy="1192"/>
+              <circle cx="230" cy="651"/>
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#ink)"><image href="covers.webp" preserveAspectRatio="none"/></g>
+      </svg>
+      <div class="tea-copy">
+        <div class="label">Reading practice</div>
+        <h2 id="tea-title" lang="ja"></h2>
+        <p class="pronunciation"></p>
+        <p class="meaning"></p>
+        <div class="order">
+          <h3>At the tea house</h3>
+          <p lang="ja"></p>
+          <button aria-expanded="false">Show translation</button>
+          <div hidden></div>
+        </div>
+        <button class="another">Next label <span>→</span></button>
+      </div>
+    </div>
+  </dialog>
+  <script src="tea.js" defer></script>
 </body>
 </html>

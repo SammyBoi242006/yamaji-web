@@ -169,6 +169,7 @@ const trails=notes.map(()=>{
 });
 function annotate(p) {
   const box=canvas.getBoundingClientRect();
+  const origin=svg.getBoundingClientRect().top;
   const mobile=portrait.matches;
   notes.forEach((note,i)=>{
     const side=i%2;
@@ -181,12 +182,12 @@ function annotate(p) {
     note.style.visibility=amount?'visible':'hidden';
     if(!amount) return;
     const [ax,ay]=pins[shown][i];
-    const x=box.left+box.width*ax/1000, y=box.top+box.height*ay/720;
+    const x=box.left+box.width*ax/1000, y=box.top-origin+box.height*ay/720;
     note.style.opacity=clamp((amount-.35)*1.6);
     note.style.transform='translateY('+(1-amount)*12+'px)';
     const r=note.getBoundingClientRect();
     const endX=mobile?r.left+r.width*.5:side?r.left:r.right;
-    const endY=mobile?r.top-10:r.top-16;
+    const endY=r.top-origin-(mobile?10:16);
     const elbow=mobile?(side?.92:.08)*hero.clientWidth:x+(endX-x)*.62;
     const path=group.firstElementChild;
     path.setAttribute('d',mobile
@@ -225,11 +226,12 @@ function render(){
   hills.style.transform='translate('+(-4*p)+'%,'+(-13*p)+'%)';
   const zoom=portrait.matches?1-.08*p:1-.22*p+.08*Math.sin(p*2*Math.PI);
   tower.style.transform='translateY('+(-3*p)+'%) scale('+zoom+')';
+  // After unpinning, lift the foreground faster than the background.
+  const exit=reduced.matches?0:clamp((scrollY-distance())/hero.offsetHeight);
+  tower.style.translate='-50% '+(-50-exit*32)+'%';
+  sun.style.translate='-50% '+(-50+exit*32)+'%';
+  hero.style.setProperty('--lift',(-exit*12)+'svh');
   annotate(p);
-  const count=portrait.matches?phoneStops.length:stops.length;
-  const current=portrait.matches?1+Math.max(0,Math.floor((p-.10)/.15)+1):(p<.13?1:p<.41?2:p<.71?3:4);
-  select('#current').textContent='0'+Math.min(current,count);
-  hero.style.setProperty('--progress',(1+p*(count-1))*100/count+'%');
   if(position!==target) pending=requestAnimationFrame(render);
 }
 function update(){
@@ -237,7 +239,6 @@ function update(){
   if(!pending) pending=requestAnimationFrame(render);
 }
 function resize(){
-  select('#total').textContent=portrait.matches?'07':'04';
   for(const word of title.children) {
     const width=title.offsetWidth*(portrait.matches?.48:.43);
     word.style.transform='scaleX('+width/word.offsetWidth+')';
@@ -245,10 +246,10 @@ function resize(){
   update();
 }
 select('.explore').onclick=()=>{
-  if(reduced.matches) return select('#library').scrollIntoView();
+  if(reduced.matches) return select('#tea').scrollIntoView();
   const list=portrait.matches?phoneStops:stops;
   const next=list.find(n=>n>target+.01);
-  if(next===undefined) return select('#library').scrollIntoView();
+  if(next===undefined) return select('#tea').scrollIntoView();
   scrollTo(0,next*distance());
 };
 document.addEventListener('scroll',update,{passive:true});

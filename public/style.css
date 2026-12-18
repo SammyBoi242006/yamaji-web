@@ -101,8 +101,8 @@ h2 { font-family: "Plus Jakarta Sans",sans-serif; font-weight: 750; letter-spaci
   .study { padding:42px 0 86px }
 }
 
-/* One viewport for the pinned scene plus 6.4 viewports of scroll travel. */
-#top { height: 740svh }
+/* One viewport for the pinned scene plus 6 viewports of scroll travel. */
+#top { height: 700svh }
 .hero { height:100svh; position:sticky; top:0; overflow:hidden; isolation:isolate; --edge:max(5%,(100% - 1720px)/2) }
 .hero .wrap { width:min(90%,1720px) }
 header { height:clamp(74px,11svh,112px); position:relative; z-index:4 }
@@ -134,12 +134,9 @@ h1 { font-size:clamp(19px,min(2vw,3.6svh),40px); line-height:1.26; letter-spacin
 .scene-controls { bottom:3.5%; font-variant-numeric:tabular-nums }
 .scene-controls button { color:inherit; background:none; padding:0; font-size:14px }
 .scene-controls button:hover,#sound:hover { color:var(--red) }
-.explore, .steps { display:flex; align-items:center; gap:13px }
+.explore { display:flex; align-items:center; gap:13px }
 .explore { position:absolute; left:50%; translate:-50%; height:44px }
 .explore:hover span { transform:translateY(4px) }
-.steps { font-size:13px; font-weight:600 }
-.steps i { width:62px; height:1px; background:linear-gradient(to right,var(--red) var(--progress,25%),#aaa79f 0) }
-#current { color:var(--red); font-weight:750 }
 article { position:absolute; width:min(21vw,330px); top:29%; left:var(--edge); visibility:hidden }
 article:nth-child(even) { top:59%; right:var(--edge); left:auto }
 article h2 { font-size:clamp(20px,2.2vw,42px); line-height:1.2 }
@@ -182,8 +179,6 @@ article p { font-size:clamp(14px,1.12vw,20px); margin:.8em 0; color:#36322e }
   .signature { top:42%; font-size:13px; right:3% }
   .explore { display:none }
   .scene-controls { bottom:1.5% }
-  .steps { gap:8px }
-  .steps i { width:32px }
   article,article:nth-child(even) { top:72%; width:86%; left:7%; text-align:center; right:auto }
   article p { max-width:360px; margin:.5em auto; font-size:clamp(13px,1.7svh,18px) }
 }
@@ -206,5 +201,4 @@ article p { font-size:clamp(14px,1.12vw,20px); margin:.8em 0; color:#36322e }
   :root { scroll-behavior:auto }
   * { animation:none!important; transition:none!important }
   #top { height:auto }
-  .steps { display:none }
 }
