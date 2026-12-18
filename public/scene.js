@@ -246,10 +246,10 @@ function resize(){
   update();
 }
 select('.explore').onclick=()=>{
-  if(reduced.matches) return select('#tea').scrollIntoView();
+  if(reduced.matches) return select('#books').scrollIntoView();
   const list=portrait.matches?phoneStops:stops;
   const next=list.find(n=>n>target+.01);
-  if(next===undefined) return select('#tea').scrollIntoView();
+  if(next===undefined) return select('#books').scrollIntoView();
   scrollTo(0,next*distance());
 };
 document.addEventListener('scroll',update,{passive:true});

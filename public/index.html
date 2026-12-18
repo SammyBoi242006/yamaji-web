@@ -12,7 +12,7 @@
   <link rel="preload" as="font" href="jakarta.woff2" type="font/woff2" crossorigin>
   <script defer src="scene.js"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="tea.css">
+  <link rel="stylesheet" href="books.css">
   <script defer src="lesson.js"></script>
 </head>
 <body>
@@ -70,29 +70,29 @@
     </div>
     </div>
   </div>
-  <section id="tea" aria-labelledby="tea-heading">
-    <div class="tea-intro">
-      <h2 id="tea-heading">Read the tea labels</h2>
-      <p>Choose a tin to learn its name and order it in Japanese.</p>
-      <div class="seasons" role="group" aria-label="Jump to a season">
+  <section id="books" aria-labelledby="books-heading">
+    <div class="books-intro">
+      <h2 id="books-heading">The Yamaji bookshelf</h2>
+      <p>Practice reading, listening and speaking, then take a short JLPT test.</p>
+      <div class="levels" role="group" aria-label="Jump to a JLPT level">
         <i></i>
-        <button>Spring <span lang="ja">春</span></button>
-        <button>Summer <span lang="ja">夏</span></button>
-        <button>Autumn <span lang="ja">秋</span></button>
-        <button>Winter <span lang="ja">冬</span></button>
+        <button>N5</button>
+        <button>N4</button>
+        <button>N3</button>
+        <button>N2</button>
+        <button>N1</button>
       </div>
     </div>
-    <div class="tea-carousel" role="group" aria-label="Tea shelf" aria-roledescription="carousel">
+    <div class="books-carousel" role="group" aria-label="Japanese study scrolls" aria-roledescription="carousel">
       <div class="shelf"></div>
-      <button class="open-tin" aria-label="Open selected lesson">↗</button>
-      <div class="tea-caption" aria-live="polite" aria-atomic="true">
-        <div class="tea-name"></div>
-        <div class="tea-reading"></div>
+      <div class="books-caption" aria-live="polite" aria-atomic="true">
+        <div class="books-name"></div>
+        <div class="books-reading"></div>
+        <button class="open-book">Start lesson <span aria-hidden="true">→</span></button>
       </div>
-      <button class="back-tin" aria-label="Previous tea">←</button>
-      <button class="next-tin" aria-label="Next tea">→</button>
+      <button class="back-book" aria-label="Previous scroll">←</button>
+      <button class="next-book" aria-label="Next scroll">→</button>
     </div>
-    <span class="tea-cursor" aria-hidden="true">Open<br>開く</span>
   </section>
   <section id="library" aria-label="Study library">
     <h2>Study library</h2>
@@ -155,41 +155,31 @@
     <p role="status"></p>
     <button id="next">Next</button>
   </dialog>
-  <dialog id="tea-detail" aria-labelledby="tea-title">
-    <button class="close-tea" aria-label="Close tea lesson">×</button>
-    <div class="tea-page">
-      <svg class="tea-art" aria-hidden="true" viewBox="0 0 474 1247">
-        <defs>
-          <filter id="ink-edge" x="-50%" y="-50%" width="200%" height="200%">
-            <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/>
-            <feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-          <mask id="ink">
-            <g fill="white" filter="url(#ink-edge)">
-              <circle cx="150" cy="457"/><circle cx="340" cy="831"/>
-              <circle cx="250" cy="166"/><circle cx="90" cy="1053"/>
-              <circle cx="400" cy="346"/><circle cx="260" cy="1192"/>
-              <circle cx="230" cy="651"/>
-            </g>
-          </mask>
-        </defs>
-        <g mask="url(#ink)"><image href="covers.webp" preserveAspectRatio="none"/></g>
-      </svg>
-      <div class="tea-copy">
+  <dialog id="books-detail" aria-labelledby="books-title">
+    <button class="close-books" aria-label="Close lesson">×</button>
+    <div class="books-sheet">
+    <div class="books-page">
+      <div class="books-art" aria-hidden="true"></div>
+      <div class="books-copy">
         <div class="label">Reading practice</div>
-        <h2 id="tea-title" lang="ja"></h2>
+        <h2 id="books-title" lang="ja"></h2>
         <p class="pronunciation"></p>
         <p class="meaning"></p>
-        <div class="order">
-          <h3>At the tea house</h3>
+        <div class="practice-test" aria-live="polite" hidden></div>
+        <div class="example">
+          <h3>Example sentence</h3>
+          <audio controls hidden aria-label="Japanese pronunciation"></audio>
           <p lang="ja"></p>
           <button aria-expanded="false">Show translation</button>
           <div hidden></div>
         </div>
-        <button class="another">Next label <span>→</span></button>
+        <button class="another">Next lesson <span>→</span></button>
       </div>
     </div>
+    </div>
+    <div class="paper-roll" aria-hidden="true"></div>
+    <div class="paper-roll" aria-hidden="true"></div>
   </dialog>
-  <script src="tea.js" defer></script>
+  <script src="books.js" defer></script>
 </body>
 </html>
