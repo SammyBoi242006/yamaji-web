@@ -1,6 +1,11 @@
 (() => {
   const loader = document.querySelector('#preloader');
   const indicator = loader.querySelector('[role="progressbar"]');
+  let artworkDone = 0, pageFraction = 0;
+  function updateIndicator() {
+    // The two loader images account for about 4% of a cold download.
+    showProgress(Math.min(99, Math.floor(2 * artworkDone + 96 * pageFraction)));
+  }
   function showProgress(percent) {
     indicator.textContent = percent + '%';
     indicator.setAttribute('aria-valuenow', percent);
@@ -70,9 +75,18 @@
     animation = requestAnimationFrame(tick);
   }
 
-  Promise.all([bridge.decode(), sheet.decode()]).then(() => {
-    if (loader.open) animation = requestAnimationFrame(tick);
-  }).catch(close);
+  // Start reporting before deferred scripts and DOMContentLoaded. A failed
+  // illustration still leaves the percentage available while the site loads.
+  const artwork = Promise.allSettled([bridge, sheet].map(image =>
+    image.decode().finally(() => {
+      artworkDone++;
+      updateIndicator();
+    })
+  )).then(results => {
+    const available = results.every(result => result.status === 'fulfilled');
+    if (available && loader.open) animation = requestAnimationFrame(tick);
+    return available;
+  });
 
   document.addEventListener('DOMContentLoaded', async () => {
     const images = Array.from(document.images, img => img.decode());
@@ -87,7 +101,8 @@
     const total = tasks.length + frames.total;
     let completed = 0;
     function updateProgress() {
-      showProgress(Math.min(99, Math.floor(100 * (completed + frames.completed) / total)));
+      pageFraction = (completed + frames.completed) / total;
+      updateIndicator();
     }
     window.addEventListener('pagodaprogress', updateProgress);
     updateProgress();
@@ -96,8 +111,9 @@
       updateProgress();
     })));
     window.removeEventListener('pagodaprogress', updateProgress);
+    const canAnimate = await artwork;
     showProgress(100);
     ready = true;
-    if (motion.matches && loader.open) close();
+    if ((!canAnimate || motion.matches) && loader.open) close();
   }, { once: true });
 })();

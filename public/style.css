@@ -19,7 +19,10 @@ html:has(#preloader[open]) { overflow: hidden }
 #preloader[open] { display: grid; place-items: center; align-content: center; gap: 1rem }
 #preloader [role="progressbar"] {
   color: #883c31;
-  font: 500 15px/1.4 "Plus Jakarta Sans", sans-serif;
+  /* The first paint must work before the site font arrives. */
+  font: 500 15px/1.4 system-ui, sans-serif;
+  min-width: 5ch;
+  text-align: center;
   font-variant-numeric: tabular-nums;
   letter-spacing: .06em;
 }
