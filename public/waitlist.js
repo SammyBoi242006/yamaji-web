@@ -5,12 +5,13 @@
     settings = byId('wait-settings')
   const confirm = byId('wait-confirm'),
     resend = byId('wait-resend'),
-    challenge = byId('wait-challenge')
+    challenge = byId('wait-challenge'),
+    retry = byId('wait-retry')
   const code = verify.elements.code,
     feedback = modal.querySelector('.wait-feedback')
   const base = '/api/waitlist'
-  const notice = "You're one step closer to Yamaji. Check your inbox to confirm your spot on the waitlist."
-  const unavailable = 'The waitlist is temporarily unavailable. Please try again later.'
+  const notice = "You're one step closer to Yamaji. Check your inbox to confirm your spot on the wishlist."
+  const unavailable = 'The wishlist is temporarily unavailable. Please try again later.'
   const errors = {
     limited: 'Too many attempts. Please wait before trying again.',
     challenge: 'The security check failed. Please try again.',
@@ -25,8 +26,6 @@
   let email = '',
     timer,
     busy = false,
-    widget,
-    scriptPromise,
     resendAfter = 0
   async function api(path, payload, method = payload ? 'POST' : 'GET') {
     let data, response
@@ -50,7 +49,7 @@
     byId('wait-title').textContent = title
     byId('wait-info').textContent = info
     feedback.textContent = ''
-    for (const node of [verify, settings, confirm, challenge]) node.hidden = node !== content
+    for (const node of [verify, settings, confirm, challenge, retry]) node.hidden = node !== content
     if (!modal.open) modal.showModal()
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
       modal.animate([{ transform: 'translateY(14px) scale(.98)' }, { transform: 'none' }], {
@@ -60,7 +59,10 @@
     modal.scrollTop = 0
   }
   modal.querySelector('.wait-close').onclick = () => modal.close()
-  modal.onclose = () => clearInterval(timer)
+  modal.onclose = () => {
+    clearInterval(timer)
+    retry.onclick = null
+  }
   async function run(button, label, fn, output = feedback) {
     if (busy) return
     busy = true
@@ -78,47 +80,57 @@
       if (!button.disabled) button.textContent = previous
     }
   }
-  function turnstile(key) {
+  async function turnstile(key) {
     open('One quick check', 'Please complete the security check.', challenge)
-    if (!scriptPromise)
-      scriptPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-        script.onload = resolve
-        script.onerror = () => {
-          scriptPromise = null
-          script.remove()
-          reject(Error(unavailable))
+    let widget, script, timeout, cancel
+    try {
+      return await new Promise((resolve, reject) => {
+        const fail = () => {
+          reject(Error(errors.challenge))
+          return true
         }
-        document.head.append(script)
-      })
-    return scriptPromise
-      .then(
-        () =>
-          new Promise((resolve, reject) => {
-            if (!modal.open) return reject(Error('Security check cancelled.'))
-            const cancel = () => reject(Error(errors.challenge))
-            modal.addEventListener('close', cancel, { once: true })
-            const done = (fn) => (value) => {
-              modal.removeEventListener('close', cancel)
-              fn(value)
-            }
+        cancel = () => reject(new DOMException('Check cancelled', 'AbortError'))
+        modal.addEventListener('close', cancel, { once: true })
+
+        function render() {
+          clearTimeout(timeout)
+          if (!modal.open) return cancel()
+          timeout = setTimeout(fail, 120000)
+          try {
             widget = window.turnstile.render(challenge, {
               sitekey: key,
               action: 'waitlist',
               size: 'flexible',
               theme: 'light',
-              callback: done(resolve),
-              'error-callback': done(cancel),
-              'expired-callback': done(cancel),
+              retry: 'never',
+              callback: resolve,
+              'error-callback': fail,
+              'timeout-callback': fail,
+              'expired-callback': fail,
             })
-          }),
-      )
-      .finally(() => {
-        if (widget !== undefined) window.turnstile.remove(widget)
-        widget = undefined
-        challenge.hidden = true
+          } catch {
+            fail()
+          }
+        }
+
+        if (window.turnstile?.render) return render()
+        script = document.createElement('script')
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+        script.onload = render
+        script.onerror = fail
+        timeout = setTimeout(fail, 20000)
+        document.head.append(script)
       })
+    } finally {
+      clearTimeout(timeout)
+      modal.removeEventListener('close', cancel)
+      if (script) {
+        script.onload = script.onerror = null
+        if (!window.turnstile?.render) script.remove()
+      }
+      if (widget !== undefined) window.turnstile.remove(widget)
+      challenge.hidden = true
+    }
   }
   function syncCode() {
     const position = Math.min(4, code.selectionStart)
@@ -145,7 +157,7 @@
       link.href = '/inbox'
       link.target = '_blank'
       link.rel = 'noopener'
-      link.textContent = 'Open the test inbox ↗'
+      link.textContent = 'Open the test inbox'
       feedback.append(link)
     }
     code.value = ''
@@ -166,21 +178,42 @@
     tick()
   }
   async function request(emailValue, website_url = '', repeat = false) {
-    const conf = await api('/config')
-    if (!conf.enabled) throw Error(unavailable)
-    const proof = conf.local ? 'local' : await turnstile(conf.siteKey)
+    let inDialog = modal.open
     try {
+      const conf = await api('/config')
+      if (inDialog && !modal.open) return
+      if (!conf.enabled) {
+        if (inDialog) open('Wishlist unavailable', unavailable)
+        else throw Error('Signups are temporarily paused. Please try again later.')
+        return
+      }
+      if (!conf.local) inDialog = true
+      const proof = conf.local ? 'local' : await turnstile(conf.siteKey)
+      if (!conf.local && modal.open) byId('wait-info').textContent = 'Requesting your verification code…'
       await api(repeat ? '/resend' : '', { email: emailValue, challenge: proof, website_url, ...utm })
+      if (inDialog && !modal.open) return
+      email = emailValue
+      pending(conf.local, conf.cooldown || 60)
     } catch (error) {
+      if (error.name === 'AbortError' || (inDialog && !modal.open)) return
       if (error.message === errors.invalid) throw Error('Please check your email address and try again.')
-      throw error
+      if (error.message !== errors.challenge && error.message !== unavailable) throw error
+
+      open(
+        'Couldn’t complete verification',
+        'Check your connection and retry. You won’t need to enter your email again.',
+        retry,
+      )
+      // Keep the original signup or resend action, but always obtain a new proof.
+      retry.onclick = () => run(retry, 'Retrying…', () => request(emailValue, website_url, repeat))
+      requestAnimationFrame(() => {
+        if (modal.open && !retry.hidden) retry.focus()
+      })
     }
-    email = emailValue
-    pending(conf.local, conf.cooldown || 60)
   }
   class WaitlistForm {
     constructor(form) {
-      const output = form.parentElement.querySelector('.wait-feedback')
+      const output = form.closest('.wait-card').querySelector('.wait-feedback')
       form.onsubmit = (event) => {
         event.preventDefault()
         run(
@@ -194,14 +227,26 @@
   }
   document.querySelectorAll('.wait-form').forEach((form) => new WaitlistForm(form))
   resend.onclick = () => run(resend, 'Sending…', () => request(email, '', true))
-  function member(data) {
+  const memberHeading = byId('wait-member-heading')
+  const signup = document.querySelector('.wait-signup')
+  const manageButton = document.querySelector('.wait-manage')
+  function showMembership(joined) {
+    signup.hidden = joined
+    memberHeading.hidden = !joined
+    manageButton.hidden = !joined
+    byId('waitlist').setAttribute('aria-labelledby', joined ? memberHeading.id : 'wait-heading')
+    document.querySelectorAll('.join-wishlist, .wishlist-link').forEach((link) => {
+      link.textContent = joined ? 'View Wishlist' : 'Join Wishlist'
+    })
+  }
+  function member(data, returning = data.already_verified) {
+    showMembership(true)
     open(
-      "You're on the list. ようこそ！",
-      'Your journey with Yamaji is about to begin. We’ll email you when the app launches.',
+      returning ? memberHeading.textContent : "You're on the list. ようこそ！",
+      'We’ll email you when the app launches.',
       settings,
     )
     for (const input of settings.querySelectorAll('select')) input.value = data[input.name] || ''
-    document.querySelectorAll('.wait-manage').forEach((button) => (button.hidden = false))
   }
   verify.onsubmit = (event) => {
     event.preventDefault()
@@ -222,7 +267,7 @@
       stop ? 'Unsubscribe from Yamaji?' : 'Confirm your Mountain Pass',
       stop
         ? 'You will no longer receive launch emails.'
-        : 'Confirm your email to access the Yamaji waitlist.',
+        : 'Confirm your email to access the Yamaji wishlist.',
       confirm,
     )
     confirm.textContent = stop ? 'Unsubscribe' : 'Confirm my spot'
@@ -231,7 +276,8 @@
         const response = await api(stop ? '/unsubscribe' : '/verify', { token })
         if (!stop) return member(response)
         open('Unsubscribed', 'You won’t receive further waitlist emails.')
-        document.querySelectorAll('.wait-manage').forEach((button) => (button.hidden = true))
+        showMembership(false)
+        signup.querySelector('form').reset()
       })
   }
   byId('wait-stop').onclick = () => linkAction(true)
@@ -244,13 +290,28 @@
   }
   window.addEventListener('hashchange', readLink)
   const link = readLink()
-  document.querySelectorAll('.wait-manage').forEach((button) => {
-    button.onclick = () =>
-      run(button, 'Loading…', async () => member(await api('/status')), button.previousElementSibling)
-    if (!link)
-      api('/status')
-        .then(() => (button.hidden = false))
-        .catch(() => {})
+  manageButton.onclick = () =>
+    run(manageButton, 'Loading…', async () => {
+      try {
+        member(await api('/status'), true)
+      } catch (error) {
+        if (error.message === errors.unauthorized) showMembership(false)
+        throw error
+      }
+    }, manageButton.previousElementSibling)
+  // A verification link may have been confirmed in another tab.
+  async function refreshMembership() {
+    if (busy || modal.open) return
+    try {
+      await api('/status')
+      if (!busy && !modal.open) showMembership(true)
+    } catch (error) {
+      if (!busy && !modal.open && error.message === errors.unauthorized) showMembership(false)
+    }
+  }
+  if (!link) refreshMembership()
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshMembership()
   })
   const petals = document.querySelector('.wait-petals')
   for (let i = 0; i < 38; i++) {

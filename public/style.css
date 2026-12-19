@@ -20,9 +20,41 @@ header nav { position: absolute; left: 50%; transform: translateX(-50%); gap: 40
 header nav, .contact, button { font: 500 15px "Plus Jakarta Sans",sans-serif }
 .label { color: var(--red); font: 650 12px "Plus Jakarta Sans",sans-serif; letter-spacing: 2px; text-transform: uppercase }
 p { line-height: 1.6; color: #505247; text-wrap: pretty }
-button { background: var(--red); border: none; border-radius: 8px; color: white; padding: 15px 28px; cursor: pointer; transition: background .25s, transform .25s }
+button { background: var(--red); border: none; border-radius: 6px; color: white; padding: 14px 24px; font-weight:650; cursor: pointer; transition: background .25s, transform .25s }
 button:hover { background: #89331f }
 button:active { transform: scale(.98) }
+button:focus-visible, .join-wishlist:focus-visible, .contact:focus-visible {
+  outline: 3px solid currentColor; outline-offset: 4px; box-shadow: 0 0 0 4px var(--ink);
+}
+.join-wishlist, .wait-form button, #wait-popup button:not(.wait-close,.wait-link),
+.open-book, .another, #next, .phrase-play {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #35170530, inset 0 0 0 4px #ffffff12, 0 3px 0 #40180e30;
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.join-wishlist {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:15px 28px; color:white; background:var(--red);
+  font-size:15px; line-height:1.35; letter-spacing:.01em; font-weight:700;
+}
+.join-wishlist:hover, .footer .join-wishlist:hover { color:white; background:#922914; opacity:1 }
+.join-wishlist:hover, .wait-form button:enabled:hover, .open-book:hover { transform:translateY(-2px) }
+.join-wishlist:active, .wait-form button:enabled:active, .open-book:active { transform:translateY(1px) }
+#faq .join-wishlist { margin-top:10px }
+.practice-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px }
+.practice-links button, .contact {
+  background:transparent; color:var(--ink); border:1px solid #211f1c75;
+  border-radius:6px; padding:12px 18px; font-size:14px; font-weight:650;
+  transition:background .25s,color .25s;
+}
+.practice-links button:hover, .contact:hover { color:var(--paper); background:var(--ink) }
+.tour-nav button, .library-controls button, .back-book, .next-book {
+  font:650 13px "Plus Jakarta Sans",sans-serif;
+  border-radius:6px; min-width:64px; height:42px; padding:0 10px;
+  border:1px solid #968d7c; background:transparent; color:var(--ink);
+  transition:background .25s,color .25s,transform .25s;
+}
+.tour-nav button:hover, .back-book:hover, .next-book:hover { background:var(--ink); color:var(--paper) }
 .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8%; padding: 100px 0; border-bottom: 1px solid var(--rule) }
 #features { align-items: center }
 .study {
@@ -79,8 +111,6 @@ header { height:clamp(74px,11svh,112px); position:relative; z-index:4 }
 .brand { font-weight:800; letter-spacing:-.055em }
 .brand img { width:36px }
 header nav { font-size:14px; font-weight:600 }
-.contact { border:1px solid #211f1c85; border-radius:50px; padding:12px 21px; font-size:14px }
-.contact span { padding-left:12px; font-size:17px }
 #menu { display:none }
 .landscape, #grain, .leaders { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 .landscape { z-index:-1; background:radial-gradient(ellipse at 47% 46%,#fffefa,#f4f1e9 85%) }
@@ -97,10 +127,6 @@ header nav { font-size:14px; font-weight:600 }
 .signature span { font-size:12px; letter-spacing:.12em; color:var(--red); border:1px solid; padding:4px 2px; border-radius:3px }
 .intro { position:absolute; top:62%; left:var(--edge) }
 h1 { font-size:clamp(19px,min(2vw,3.6svh),40px); line-height:1.26; letter-spacing:-.05em; font-weight:650; margin:0 0 2.8svh }
-#try,#sample { border-radius:40px; display:inline-flex; align-items:center; gap:28px; font-size:15px; font-weight:650; padding:15px 25px; background:#c53a22 }
-#try span { font:22px/1 Arial; transition:transform .3s }
-#try:hover span { transform:translateX(5px) }
-#try:hover { background:#962b19 }
 article { position:absolute; width:min(21vw,330px); top:29%; left:var(--edge); visibility:hidden }
 article:nth-child(even) { top:59%; right:var(--edge); left:auto }
 article h2 { font-size:clamp(20px,2.2vw,42px); line-height:1.2 }
@@ -132,7 +158,7 @@ article p { font-size:clamp(14px,1.12vw,20px); margin:.8em 0; color:#36322e }
   .intro { left:5%; width:90%; top:73%; text-align:center }
   h1 { font-size:clamp(16px,4.5vw,26px); margin-bottom:1.7svh }
   h1 br { display:none }
-  #try { padding:12px 21px; font-size:14px }
+  .intro .join-wishlist { padding:12px 21px; font-size:14px }
   #hills { height:33%; width:150%; left:-25% }
   .signature { top:42%; font-size:13px; right:3% }
   article,article:nth-child(even) { top:72%; width:86%; left:7%; text-align:center; right:auto }
@@ -140,7 +166,7 @@ article p { font-size:clamp(14px,1.12vw,20px); margin:.8em 0; color:#36322e }
 }
 @media(max-height:630px) {
   header { height:56px }
-  #try { padding:8px 17px; font-size:13px }
+  .intro .join-wishlist { padding:8px 17px; font-size:13px }
   h1 { font-size:16px }
 }
 @media(max-height:540px) and (orientation:landscape){
@@ -154,5 +180,6 @@ article p { font-size:clamp(14px,1.12vw,20px); margin:.8em 0; color:#36322e }
 @media(prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto }
   * { animation:none!important; transition:none!important }
+  details::details-content { transition:none }
   #top { height:auto }
 }

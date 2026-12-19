@@ -5,7 +5,8 @@ import { database } from './database.mjs'
 import { handle, drain } from '../server/index.ts'
 import { adminPage } from '../server/admin.ts'
 const { rpc } = await database()
-const app = 'http://localhost:8791'
+const port = Number(process.env.YAMAJI_LOCAL_PORT || 8791)
+const app = 'http://localhost:' + port
 const secret = crypto.randomUUID()
 const env = {
   APP_URL: app,
@@ -33,7 +34,7 @@ const types = {
 http
   .createServer(async (req, res) => {
     try {
-      if (req.headers.host !== 'localhost:8791') {
+      if (req.headers.host !== 'localhost:' + port) {
         res.writeHead(403)
         return res.end()
       }
@@ -82,7 +83,7 @@ http
       res.end()
     }
   })
-  .listen(8791, '127.0.0.1', () =>
+  .listen(port, '127.0.0.1', () =>
     console.log('LOCAL ONLY · ' + app + '/#waitlist · simulated mail at /__inbox'),
   )
 setInterval(() => drain(env, rpc, 3, mock).catch(console.error), 5000)

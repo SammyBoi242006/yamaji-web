@@ -20,8 +20,8 @@
 .books-intro { padding:0 16px; position:relative; z-index:1 }
 .books-intro h2 { font-size:clamp(34px,4.6vw,82px); letter-spacing:-.062em }
 .books-intro p { margin:15px auto 25px; font-size:clamp(14px,1.2vw,19px) }
-.levels { position:relative; display:inline-flex; border-radius:40px; padding:4px; border:1px solid #39281835; isolation:isolate }
-.levels i { position:absolute; left:0; top:4px; bottom:4px; background:var(--red); border-radius:32px; transition:width .45s var(--turn),transform .45s var(--turn); z-index:-1 }
+.levels { position:relative; display:inline-flex; border-radius:8px; padding:4px; border:1px solid #39281835; isolation:isolate }
+.levels i { position:absolute; left:0; top:4px; bottom:4px; background:var(--red); border-radius:5px; transition:width .45s var(--turn),transform .45s var(--turn); z-index:-1 }
 .levels button { padding:10px 20px; font-size:14px; background:none; color:inherit; transition:color .3s }
 
 .levels button[aria-pressed=true] { color:white }
@@ -76,17 +76,16 @@
 .practice-test { margin:22px 0 }
 .practice-test button { padding:10px 15px; margin:0 6px 6px 0 }
 .practice-test button:disabled { background:#e8dece; color:var(--ink); cursor:default }
-.open-book { margin-top:12px; padding:6px 10px; background:none; color:var(--ink); font-weight:650 }
-.open-book:hover { background:none; color:var(--red) }
-.open-book span { margin-left:5px }
-.back-book, .next-book, .close-books {
-  position:absolute; border-radius:50%; border:1px solid #58423477;
-  width:46px; height:46px; padding:0; color:var(--ink); background:#faf7f0e8; font:22px Arial;
+.open-book { margin-top:18px; background:var(--ink); color:white }
+.open-book:hover { background:var(--red) }
+.close-books {
+  position:absolute; border-radius:6px; border:1px solid #58423477;
+  width:44px; height:44px; padding:0; color:var(--ink); background:#faf7f0e8; font:22px Arial;
 }
-.back-book,.next-book { bottom:45px; background:transparent }
+.back-book,.next-book { position:absolute; bottom:45px }
 .back-book { left:5% }
 .next-book { right:5% }
-.back-book:hover,.next-book:hover,.close-books:hover { background:var(--ink); color:white }
+.close-books:hover { background:var(--ink); color:white }
 .books-caption { margin:clamp(40px,6svh,76px) auto 0; width:70%; line-height:1.45 }
 .books-caption div { overflow:hidden; position:relative }
 
@@ -133,19 +132,16 @@ body:has(#books-detail[open]) { overflow:hidden }
 .example p { margin:10px 0; font:clamp(21px,1.7vw,32px)/1.6 serif }
 .example button { color:var(--red); background:none; padding:6px 0; text-decoration:underline; text-underline-offset:5px; font-size:14px }
 .example div { margin-top:12px; line-height:1.6 }
-.another { border-radius:40px }
-.another span { margin-left:20px }
+
 @media(max-width:767px){
   #books { --book:min(61vw,33svh); min-height:90svh }
   .books-intro p { max-width:290px }
   .levels button { padding:9px 11px; font-size:12px }
 
-  .books-caption { width:68% }
   .books-name { font-size:clamp(16px,4.8vw,20px) }
   .books-reading { font-size:14px }
-  .back-book,.next-book { width:38px; height:38px }
-  .back-book { left:3% }
-  .next-book { right:3% }
+  .back-book,.next-book { position:static; margin:22px 4px 0 }
+  .books-caption { width:90% }
   .books-page { grid-template-columns:1fr; padding:64px 7vw 45px; gap:36px }
   .books-art { grid-column:1; font-size:min(38svh,90vw) }
   .close-books { top:14px; right:14px }

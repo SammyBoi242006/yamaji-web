@@ -47,9 +47,7 @@ function start() {
   showCard();
 }
 
-document.querySelector('#try').onclick = start;
-document.querySelector('#sample').onclick = start;
-document.querySelector('#footer-lesson').onclick = start;
+document.querySelector('#kanji-quiz').onclick = start;
 
 next.onclick = () => {
   index++;

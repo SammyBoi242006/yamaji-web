@@ -43,12 +43,8 @@
   font-size:clamp(16px,1.22vw,20px); max-width:min(92%,27em); line-height:1.58;
   margin:.8em 0; color:#45423c;
 }
-.try-journey {
-  background:var(--ink); margin:15px 0 17px; padding:16px 24px;
-  border-radius:50px; display:flex; gap:24px; align-items:center; font-weight:650;
-}
-.try-journey span { font-size:22px; line-height:1; transition:translate .3s }
-.try-journey:hover span { translate:4px }
+.journey-copy .join-wishlist { margin:15px 0 17px; background:var(--ink) }
+.journey-copy .join-wishlist:hover { background:var(--red) }
 .journey-copy small { max-width:26em; display:block; line-height:1.55; color:#5d554b; font-size:13px }
 .tour { position:relative; left:3%; text-align:center }
 .screens {
@@ -80,7 +76,7 @@
 @keyframes rise { from { translate:0 16%; opacity:0 } }
 @keyframes spread { from { transform:scale(.88) } }
 .tour-nav { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:clamp(46px,7svh,90px) }
-.tour-position { width:170px; font-size:15px; font-weight:650 }
+.tour-position { width:min(170px,40vw); font-size:15px; font-weight:650 }
 .tour-progress {
   width:100px; height:3px; margin:10px auto 0;
   background:repeating-linear-gradient(to right,#cfc5b5 0 16px,transparent 16px 20px);
@@ -89,11 +85,6 @@
   content:""; display:block; width:16px; height:100%; background:var(--red);
   transform:translateX(calc(var(--step,0) * 20px)); transition:transform .5s ease;
 }
-.tour-nav button {
-  border-radius:50%; width:46px; height:46px; border:1px solid #968d7c;
-  background:transparent; color:var(--ink); padding:0; font-size:23px;
-}
-.tour-nav button:hover { background:var(--ink); color:var(--paper) }
 #journey-lesson p { line-height:1.5 }
 #journey-lesson p[lang] { font-size:21px }
 .journey-test { border-top:1px solid var(--rule); margin-top:22px; padding-top:18px }
@@ -107,13 +98,13 @@
 .test-note:not(:empty) { margin-top:16px }
 @media(max-width:850px) {
   .journey-stage { grid-template-columns:100%; align-content:center; text-align:center; width:min(92%,540px); padding:3svh 0 }
-  .journey-copy .label,.try-journey { justify-content:center; margin:0 auto 12px }
+  .journey-copy .label,.journey-copy .join-wishlist { justify-content:center; margin:0 auto 12px }
   .journey-copy .label { font-size:11px }
   .journey-copy .label span { width:25px; height:26px; font-size:16px }
   .journey-copy h2 { font-size:min(15vw,7.8svh,84px) }
   .reveal { height:min(33.15vw,17.24svh,186px) }
   .journey-copy p { margin:8px auto; max-width:28em; font-size:clamp(14px,1.8svh,17px); line-height:1.43 }
-  .try-journey { margin-top:10px; padding:12px 20px; font-size:14px }
+  .journey-copy .join-wishlist { margin-top:10px; padding:12px 20px; font-size:14px }
   .journey-copy small { margin:auto; font-size:12px; line-height:1.4; text-wrap:balance }
   .tour { left:auto; margin-top:4.5svh }
   .screens { width:min(33vw,15svh,210px) }
@@ -123,7 +114,7 @@
 @media(max-height:740px) {
   .journey-copy .label { margin-bottom:8px }
   .journey-copy p { margin:6px auto 6px 0; line-height:1.38 }
-  .try-journey { margin-block:8px; padding-block:10px }
+  .journey-copy .join-wishlist { margin-block:8px; padding-block:10px }
 }
 @media(max-height:740px) and (max-width:850px) {
   .journey-copy p { margin-inline:auto }

@@ -34,14 +34,14 @@
     </div>
     <header class="wrap">
       <a href="#top" class="brand"><img src="icon.png" alt="">Yamaji</a>
-      <nav><a href="#features">Features</a><a href="#library">Study library</a><a href="#faq">FAQ</a><a href="#waitlist">Waitlist</a></nav>
-      <a class="contact" href="mailto:alexandertheconqueror06@gmail.com?subject=Yamaji">Contact us <span aria-hidden="true">↗</span></a>
+      <nav><a href="#features">Features</a><a href="#library">Study library</a><a href="#faq">FAQ</a><a href="#waitlist">Wishlist</a></nav>
+      <a class="contact" href="mailto:alexandertheconqueror06@gmail.com?subject=Yamaji">Contact us</a>
       <button id="menu" aria-label="Menu" aria-expanded="false"></button>
     </header>
     <main>
       <div class="intro">
         <h1>Learn Japanese, <br>one day at a time.</h1>
-        <button id="try">Try a lesson <span aria-hidden="true">→</span></button>
+        <a class="join-wishlist" href="#waitlist">Join Wishlist</a>
       </div>
       <div class="annotations">
         <article>
@@ -108,7 +108,7 @@
             <p>By N1, you’ll listen for subtler clues, like whose perspective a speaker thinks is missing.</p>
           </div>
         </div>
-        <button class="try-journey" aria-haspopup="dialog">Try a free lesson <span aria-hidden="true">→</span></button>
+        <a class="join-wishlist" href="#waitlist">Join Wishlist</a>
         <small>Optional third-party books may cost extra. Pricing is still undecided.</small>
       </div>
       <div class="tour" role="group" aria-label="Inside Yamaji" aria-roledescription="carousel">
@@ -120,12 +120,12 @@
           <div data-slot="-1"><img loading="lazy" src="tour-listening.webp" alt="Listen to an N1 passage and identify the writer&rsquo;s point."></div>
         </div>
         <div class="tour-nav">
-          <button aria-label="Previous app screen">←</button>
+          <button aria-label="Previous app screen">Prev</button>
           <div class="tour-position">
             <span aria-live="polite" aria-atomic="true">Kanji recognition</span>
             <div class="tour-progress" aria-hidden="true"></div>
           </div>
-          <button aria-label="Next app screen">→</button>
+          <button aria-label="Next app screen">Next</button>
         </div>
       </div>
     </div>
@@ -148,10 +148,10 @@
       <div class="books-caption" aria-live="polite" aria-atomic="true">
         <div class="books-name"></div>
         <div class="books-reading"></div>
-        <button class="open-book">Start lesson <span aria-hidden="true">→</span></button>
+        <button class="open-book">Start lesson</button>
       </div>
-      <button class="back-book" aria-label="Previous scroll">←</button>
-      <button class="next-book" aria-label="Next scroll">→</button>
+      <button class="back-book" aria-label="Previous scroll">Prev</button>
+      <button class="next-book" aria-label="Next scroll">Next</button>
     </div>
   </section>
   <section id="library" aria-labelledby="library-heading">
@@ -178,9 +178,9 @@
             </div>
           </div>
           <div class="library-controls">
-            <button aria-label="Previous example">←</button>
+            <button aria-label="Previous example">Prev</button>
             <span>Example 1 of 3</span>
-            <button aria-label="Next example">→</button>
+            <button aria-label="Next example">Next</button>
           </div>
         </div>
       </div>
@@ -205,12 +205,16 @@
       <p>Smart Learning uses your answers to schedule reviews. Miss a reading and you’ll see it again sooner.</p>
       <h3>Practice for the JLPT</h3>
       <p>Choose your level and mix kanji, vocabulary, and grammar in a quiz. Take a timed mock test and see how you scored in each section.</p>
+      <div class="practice-links">
+        <button id="kanji-quiz" aria-haspopup="dialog">Kanji quiz</button>
+        <button id="listen-practice" aria-haspopup="dialog">Listen and repeat</button>
+      </div>
     </div>
   </section>
   <section class="wrap split" id="faq">
     <h2>Common questions</h2>
     <div>
-      <details><summary>Where can I download Yamaji?</summary><p>Yamaji is in development for Android and iOS. Try a short lesson here in your browser.</p><button id="sample">Try a lesson</button></details>
+      <details><summary>Where can I download Yamaji?</summary><p>Yamaji is in development for Android and iOS. Join the wishlist to hear when it launches.</p><a class="join-wishlist" href="#waitlist">Join Wishlist</a></details>
       <details><summary>Can I start with no Japanese?</summary><p>Yes. Start with hiragana and katakana. The study cards show how to draw each character, stroke by stroke.</p></details>
       <details><summary>Which JLPT levels does Yamaji cover?</summary><p>The guided course starts at N5. The library and practice tools cover N5 through N1. Yamaji is independent, and its level groupings are estimates for study.</p></details>
       <details><summary>How can I track my progress?</summary><p>Check your study streak, time spent practicing, and accuracy by subject. Your journal keeps a dated history of completed sessions on your device.</p></details>
@@ -222,16 +226,19 @@
     <div class="wait-card">
       <div>
         <div class="wait-badge">Yamaji.app · Early access</div> <span lang="ja">山路</span>
-        <h2 id="wait-heading">Step onto the<br>Mountain Path</h2>
-        <p>Be among the first to experience a better way to learn Japanese.</p>
-        <form class="wait-form">
-          <label class="wait-hidden">Email address<input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@domain.com"></label>
-          <input hidden tabindex="-1" name="website_url" autocomplete="off" aria-hidden="true">
-          <button type="submit">Join the Waitlist</button>
-        </form>
-        <p class="wait-notice">Join to receive Yamaji waitlist and launch-related emails. Unsubscribe anytime. <a href="https://privacy-policy.yamaji.app/">Privacy policy</a></p>
+        <div class="wait-signup">
+          <h2 id="wait-heading">Step onto the<br>Mountain Path</h2>
+          <p>Be among the first to experience a better way to learn Japanese.</p>
+          <form class="wait-form">
+            <label class="wait-hidden">Email address<input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@domain.com"></label>
+            <input hidden tabindex="-1" name="website_url" autocomplete="off" aria-hidden="true">
+            <button type="submit">Join Wishlist</button>
+          </form>
+          <p class="wait-notice">Join to receive Yamaji wishlist and launch-related emails. Unsubscribe anytime. <a href="https://privacy-policy.yamaji.app/">Privacy policy</a></p>
+        </div>
+        <h2 id="wait-member-heading" hidden>You already have Yamaji on your wishlist.</h2>
         <p class="wait-feedback" role="status"></p>
-        <button class="wait-manage" hidden>Manage my waitlist preferences</button>
+        <button class="wait-manage" hidden>Manage my wishlist preferences</button>
       </div>
       <div class="wait-pass" aria-hidden="true">
         <div>Founding pass <b>山路</b></div>
@@ -252,7 +259,7 @@
         <a class="footer__logo" href="#top" aria-label="Yamaji home"><img src="icon.png" alt="">Yamaji</a>
         <h2>Japanese, one day at a time.</h2>
         <p>Learn kanji, listen to everyday Japanese and practice speaking. Build a daily habit with short lessons and prepare for the JLPT at your own pace.</p>
-        <button id="footer-lesson">Try a free lesson <span aria-hidden="true">↗</span></button>
+        <a class="join-wishlist" href="#waitlist">Join Wishlist</a>
         <small>© 2026 Yamaji</small>
         <ul class="footer__status" aria-label="Yamaji availability">
           <li>Web demo</li><li>iOS &amp; Android in development</li>
@@ -261,7 +268,7 @@
       <nav aria-label="Footer menu">
         <h3>Menu</h3>
         <ul>
-          <li><a href="#waitlist">Join waitlist</a></li>
+          <li><a class="wishlist-link" href="#waitlist">Join Wishlist</a></li>
           <li><a href="#journey">Take a tour</a></li>
           <li><a href="#books">Bookshelf</a></li>
           <li><a href="#library">Study library</a></li>
@@ -317,7 +324,7 @@
           <button aria-expanded="false">Show translation</button>
           <div hidden></div>
         </div>
-        <button class="another">Next lesson <span>→</span></button>
+        <button class="another">Next lesson</button>
       </div>
     </div>
     </div>
@@ -326,7 +333,7 @@
   </dialog>
   <script src="books.js" defer></script>
   <dialog id="wait-popup" aria-labelledby="wait-title">
-    <div class="wait-top"><b lang="ja">山路</b><span>Yamaji<small>yamaji.app</small></span>
+    <div class="wait-top"><img src="icon.png" width="40" height="40" alt=""><span>Yamaji</span>
       <button type="button" aria-label="Close" class="wait-close">×</button>
     </div>
     <h2 id="wait-title"></h2>
@@ -340,6 +347,7 @@
       <button>Verify &amp; Unlock Pass</button>
     </form>
     <div id="wait-challenge" hidden></div>
+    <button type="button" id="wait-retry" hidden>Retry security check</button>
     <button id="wait-confirm" hidden>Confirm my spot</button>
     <form id="wait-settings" hidden>
       <details><summary>Learning preferences (optional)</summary>

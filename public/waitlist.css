@@ -88,13 +88,6 @@
   font-weight: 700;
   text-transform: uppercase;
 }
-.wait-badge:before {
-  content: '';
-  background: #357463;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
 .wait-card h2 {
   margin-top: 22px;
   font-size: clamp(36px, 4.3vw, 64px);
@@ -125,12 +118,12 @@
   font:
     16px 'Plus Jakarta Sans',
     sans-serif;
-  border-radius: 32px;
+  border-radius: 6px;
   height: 50px;
 }
 .wait-form button,
 #wait-popup button {
-  border-radius: 32px;
+  border-radius: 6px;
   font-weight: 650;
 }
 .wait-form button {
@@ -220,8 +213,7 @@
   padding: 5px 10px;
   font-size: 11px;
 }
-.wait-pass small,
-.wait-top small {
+.wait-pass small {
   display: block;
   font-size: 12px;
   color: #685956;
@@ -244,12 +236,7 @@
   gap: 10px;
   font-weight: 750;
 }
-.wait-top b {
-  color: white;
-  background: var(--red);
-  padding: 12px 6px;
-  border-radius: 10px;
-}
+.wait-top img { border-radius: 10px }
 #wait-popup .wait-close,
 #wait-popup .wait-link,
 .wait-manage {
@@ -277,12 +264,14 @@
   overflow-wrap: anywhere;
 }
 #wait-popup form button:not(.wait-link),
+#wait-retry,
 #wait-confirm {
   width: 100%;
   background: var(--red);
   color: white;
 }
 #wait-popup form button:not(.wait-link):hover,
+#wait-retry:hover,
 #wait-confirm:hover {
   background: #89331f;
 }

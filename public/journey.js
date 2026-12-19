@@ -115,7 +115,7 @@
   };
 
   const root = document.querySelector('#journey-lesson');
-  section.querySelector('.try-journey').onclick = () => {
+  document.querySelector('#listen-practice').onclick = () => {
     question(0);
     root.showModal();
   };

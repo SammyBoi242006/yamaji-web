@@ -158,9 +158,7 @@
   text-shadow:0 1px 5px #021b13;
 }
 .library-controls button {
-  width:46px; height:46px; border-radius:50%; border:1px solid #fff4dc98;
-  padding:0; background:#09291d55; color:inherit; font-size:23px;
-  transition:color .25s,background .25s,transform .25s;
+  background:#09291da6; border-color:#fff4dc98; color:inherit;
 }
 .library-controls button:hover { background:var(--cream); color:#17382a }
 @media(max-width:800px) {
@@ -172,7 +170,7 @@
   .library-topics button { padding:clamp(8px,1.35svh,18px) 0; font-size:clamp(15px,2svh,20px) }
   .library-demo { --lamp:min(71vw,31svh,370px); gap:1.4svh }
   .library-landscape { background-position:70% 50% }
-  .library-controls { font-size:14px; background:#0b281eb8; border-radius:30px }
+  .library-controls { font-size:14px; gap:14px }
 }
 @media(max-height:700px) {
   .library-stage { padding-block:2svh }

@@ -1,7 +1,7 @@
 """Run with the local mock server on localhost:8791 and Playwright Chrome."""
 import os, re, tempfile, uuid
 from playwright.sync_api import sync_playwright
-base='http://localhost:8791'
+base='http://localhost:'+os.getenv('YAMAJI_LOCAL_PORT','8791')
 with sync_playwright() as p:
  b=p.chromium.launch(channel='chrome')
  for w,h in [(1440,900),(390,844)]:
@@ -29,10 +29,18 @@ with sync_playwright() as p:
   t.select_option('#wait-settings select[name=platform]','Android')
   t.click('#wait-settings details button')
   t.get_by_text('Preferences saved.').wait_for()
+  t.reload()
+  t.wait_for_selector('#wait-member-heading')
+  assert t.is_hidden('.wait-form')
+  assert t.inner_text('.intro .join-wishlist') == 'View Wishlist'
+  t.click('.wait-manage')
+  t.wait_for_selector('#wait-settings')
+  assert t.inner_text('#wait-title') == 'You already have Yamaji on your wishlist.'
   t.click('#wait-stop');t.click('#wait-confirm')
   t.get_by_text('Unsubscribed',exact=True).wait_for()
   t.keyboard.press('Escape')
-  t.click('#footer-lesson');t.wait_for_selector('#question')
+  t.click('.footer .join-wishlist');t.wait_for_selector('.wait-form')
+  assert t.inner_text('.footer .join-wishlist') == 'Join Wishlist'
   assert not errors,errors
   print('Verified',w)
  admin=b.new_page(http_credentials={'username':'admin','password':'development-only-admin-password-8791'})

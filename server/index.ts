@@ -121,7 +121,9 @@ function template(e: Env, kind: string, to: string, links: Awaited<ReturnType<ty
     ? 'Practice everyday Japanese with guided lessons, daily reviews and JLPT exercises.'
     : welcome
       ? 'You’re on the Yamaji waitlist! We’ll email you as soon as Yamaji launches. Get ready to practice everyday conversations, build your reading and listening skills, and prepare for the JLPT.'
-      : 'Someone requested Yamaji waitlist access with this email. If it wasn’t you, ignore this message.'
+      : manage
+        ? 'You already have Yamaji on your wishlist. Use the code or link below to manage your preferences. If you didn’t request this, you can ignore this email.'
+        : 'Someone requested Yamaji waitlist access with this email. If it wasn’t you, ignore this message.'
   const extra =
     launch || welcome
       ? ''

@@ -31,13 +31,11 @@
 .footer__logo img { width:1.76em; border-radius:.45em }
 .footer h2 { margin:.92em 0 0; font-family:inherit; font-weight:600; font-size:1.47em; line-height:1.2; letter-spacing:-.045em }
 .footer__brand p { max-width:90%; color:#636360; margin:1.25em 0 0; line-height:1.45; letter-spacing:-.012em }
-#footer-lesson { display:inline-flex; align-items:center; gap:.7em; margin-top:1.6em; background:#0c0c0c; font-family:inherit; font-size:.92em; padding:.7em 1.25em; border-radius:7px }
-#footer-lesson:hover { background:#262626; transform:translateY(-1px) }
+.footer .join-wishlist { margin-top:1.6em; background:#181815; font-size:1em; padding:.9em 1.5em }
 .footer small { display:block; margin-top:1.8em; font-size:.9em; color:#696966 }
 .footer ul { margin:0; padding:0; list-style:none }
 .footer .footer__status { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.4em; font-size:max(11px,.8em) }
 .footer__status li { display:flex; align-items:center; gap:8px; padding:.42em .9em; border-radius:30px; border:1px solid #0c0c0c1f; background:#ffffff8c; font-weight:500 }
-.footer__status li:first-child::before { content:""; width:6px; height:6px; background:#2fb36a; box-shadow:0 0 0 2.5px #2fb36a2e; border-radius:50% }
 .footer h3 { font:600 1.17em/1 Inter,system-ui,sans-serif; margin:0; letter-spacing:-.045em }
 .footer nav ul { display:grid; gap:1.5em; margin-top:1.75em; line-height:1.24; letter-spacing:.01em }
 .footer nav:first-of-type ul { gap:1.1em; margin-top:1.54em; font-weight:500; letter-spacing:-.025em }
@@ -60,7 +58,7 @@
   .footer__content { grid-template-columns:auto auto auto; justify-content:space-between; gap:36px 12px; padding:40px 20px 0; margin-bottom:max(36vw,185px); font-size:14px }
   .footer__brand { grid-column:1/-1 }
   .footer__brand p { max-width:34em }
-  #footer-lesson { min-height:38px }
+  .footer .join-wishlist { min-height:38px }
   .footer h3 { font-size:15px }
   .footer nav ul,.footer nav:first-of-type ul { font-size:13px; margin-top:20px; gap:14px; letter-spacing:0 }
   .footer__wordmark { font-size:29vw; bottom:2vw }
