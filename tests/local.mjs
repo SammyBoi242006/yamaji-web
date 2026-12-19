@@ -51,7 +51,11 @@ http
         res.setHeader('Content-Type', 'application/json')
         return res.end(JSON.stringify(inbox))
       }
-      if (url.pathname === '/admin' || url.pathname === '/admin/') {
+      if (url.pathname === '/admin') {
+        res.writeHead(302, { Location: '/admin/' })
+        return res.end()
+      }
+      if (url.pathname === '/admin/') {
         if (req.headers.authorization !== 'Basic ' + btoa('admin:' + env.ADMIN_SECRET)) {
           res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Yamaji"' })
           return res.end()

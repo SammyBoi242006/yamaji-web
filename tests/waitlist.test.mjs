@@ -224,3 +224,29 @@ test('persistent counters, concurrent signup, suppression and cleanup', async ()
   await rpc('maintenance', { days: 30 })
   assert.equal((await rpc('overview')).pending, 0)
 })
+
+test('unsubscribe removes a verified address from the dashboard, export and launch audience', async () => {
+  await reset()
+  const address = 'opt-out@example.org'
+  const manage = async (action, status) => {
+    const response = await post('/admin', { action, status, q: address }, { authorization: admin })
+    assert.equal(response.status, 200)
+    return response.json()
+  }
+  await signup(address)
+  const verified = await post('/verify', { email: address, code: code() })
+  const cookie = verified.headers.get('set-cookie').split(';')[0]
+  const before = await manage('overview')
+  assert.equal((await manage('members')).rows[0].email, address)
+  assert.equal((await post('/unsubscribe', {}, { cookie })).status, 200)
+  assert.equal((await post('/status', undefined, { cookie }, 'GET')).status, 401)
+  const after = await manage('overview')
+  assert.equal(after.eligible, before.eligible - 1)
+  assert.equal(after.verified, before.verified - 1)
+  assert.equal(after.unsubscribed, before.unsubscribed + 1)
+  for (const action of ['members', 'export']) {
+    assert.deepEqual((await manage(action)).rows ?? [], [])
+    assert.equal((await manage(action, 'unsubscribed')).rows[0].email, address)
+    assert.equal((await manage(action, 'all')).rows[0].status, 'unsubscribed')
+  }
+})

@@ -9,13 +9,18 @@ section{overflow:auto;padding:20px 0}h2{font-size:26px}#status{color:#972311}pre
 </style><main>
 <h1>Yamaji · Waitlist</h1>
 <p id="status" role="status"></p>
-<section><h2>Overview</h2><button id="refresh">Refresh counts</button><div id="metrics"></div>
+<section><h2>Overview</h2><button id="refresh">Refresh dashboard</button><div id="metrics"></div>
 <details><summary>Daily growth and verified totals</summary><div id="daily"></div></details>
 <details><summary>Audience and acquisition</summary><div id="groups"></div></details></section>
-<section><h2>Members</h2><form id="filters">
+<section><h2>Members</h2>
+<p>Only verified members appear by default. Select Unsubscribed to review addresses excluded from future emails.</p>
+<form id="filters">
 <input name="q" placeholder="Search email"><input name="source" placeholder="Source">
 <select name="platform"><option value="">All platforms</option><option>iOS</option><option>Android</option></select>
-<select name="status"><option value="">All statuses</option><option>verified</option><option>pending</option><option>unsubscribed</option><option>blocked</option></select>
+<select name="status" aria-label="Member status">
+<option value="verified">Verified members</option><option value="pending">Pending</option>
+<option value="unsubscribed">Unsubscribed</option><option value="blocked">Blocked</option>
+<option value="all">All statuses</option></select>
 <label>Since <input type="date" name="since"></label><button>Search</button></form>
 <button id="export">Export page as CSV</button><div id="members"></div></section>
 <section><h2>Launch notifications</h2>
@@ -58,9 +63,12 @@ function table(id,rows,actions=()=>[]){
  }
 }
 const pages={members:0,jobs:0}
-let filters={}
+const listVersion={members:0,jobs:0}
+let filters={status:el('filters').elements.status.value}
 async function list(id){
+ const version=++listVersion[id]
  const {rows}=await call(id,{...(id==='members'?filters:{}),page:pages[id]})
+ if(version!==listVersion[id])return
  table(id,rows,r=>id==='members'?['block','delete']:r.status==='failed'?['retry']:[])
  if(pages[id])button(el(id),'Previous',()=>{pages[id]--;list(id)})
  if(rows?.length===50)button(el(id),'Next',()=>{pages[id]++;list(id)})
@@ -68,7 +76,9 @@ async function list(id){
 async function refresh(){
  const {daily,groups,campaigns,delivery,...stats}=await call('overview')
  stats.conversion=(100*stats.verified/(stats.total||1)).toFixed(1)+'%'
- table('metrics',Object.entries(stats).map(([metric,value])=>({metric,value})))
+ const labels={verified:'Current verified members',eligible:'Eligible for launch email',total:'All records including opt-outs',unsubscribed:'Unsubscribed',today:'Signups today',week:'Signups this week',month:'Signups this month'}
+ const metrics=['verified','eligible',...Object.keys(stats).filter(k=>k!=='verified'&&k!=='eligible')]
+ table('metrics',metrics.map(key=>({metric:labels[key]||key,value:stats[key]})))
  table('daily',daily)
  if(daily)for(const [i,d] of daily.entries()){
   const bar=document.createElement('meter');bar.max=Math.max(...daily.map(x=>x.signups));bar.value=d.signups
@@ -80,7 +90,25 @@ async function refresh(){
  return stats
 }
 el('refresh').onclick=refresh
-el('filters').onsubmit=e=>{e.preventDefault();filters=Object.fromEntries([...new FormData(e.target)].filter(([,v])=>v));pages.members=0;list('members')}
+el('filters').onsubmit=e=>{
+ e.preventDefault()
+ filters=Object.fromEntries([...new FormData(e.target)].filter(([,v])=>v))
+ pages.members=0
+ list('members')
+}
+el('filters').elements.status.onchange=()=>el('filters').requestSubmit()
+// Recheck membership when returning from another tab or window.
+let refreshTimer
+function scheduleRefresh(){
+ clearTimeout(refreshTimer)
+ refreshTimer=setTimeout(refresh,150)
+}
+window.addEventListener('focus',scheduleRefresh)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRefresh()})
+if('BroadcastChannel' in window){
+ const changes=new BroadcastChannel('yamaji-membership')
+ changes.onmessage=scheduleRefresh
+}
 el('preview').onclick=async()=>{el('message').textContent=(await call('preview')).preview+'\nEligible · '+(await refresh()).eligible}
 el('draft').onclick=()=>{const name=prompt('Campaign name');if(name)mutate('draft',{name})}
 el('test').onclick=()=>{const to=prompt('Configured admin address');if(to)mutate('test',{to})}

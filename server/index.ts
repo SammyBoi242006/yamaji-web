@@ -276,7 +276,7 @@ const adminSchema = z
     q: z.string().max(254).optional(),
     name: z.string().trim().min(1).max(90).optional(),
     source: campaign,
-    status: z.string().max(20).optional(),
+    status: z.enum(['verified', 'pending', 'unsubscribed', 'blocked', 'all']).optional(),
     platform: z.string().max(12).optional(),
     since: z.iso.date().optional(),
     confirm: z.string().max(40).optional(),
@@ -379,6 +379,11 @@ async function admin(req: Request, e: Env, db: DB, raw: unknown, mock?: Mock) {
     }
     const r = await send(e, msg, crypto.randomUUID())
     return r.ok ? json({ accepted: true }) : fail('provider', 502)
+  }
+  // Historical records are available only through an explicit admin filter.
+  if (action === 'members' || action === 'export') {
+    if (p.status === 'all') delete p.status
+    else p.status ??= 'verified'
   }
   const result = await db(action, p)
   return result.error ? fail('invalid') : json(result)
@@ -525,6 +530,8 @@ export default {
     const u = new URL(req.url)
     if (u.pathname === '/admin' || u.pathname === '/admin/') {
       if (!e.ADMIN_SECRET || e.ADMIN_SECRET.length < 32) return new Response(null, { status: 404 })
+      // Scope the browser's Basic credentials to /admin/ and its actions.
+      if (u.pathname === '/admin') return Response.redirect(new URL('/admin/', u).href, 302)
       if (!(await authorized(req, e)))
         return new Response(null, { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Yamaji"' } })
       return new Response(adminPage, {

@@ -278,6 +278,11 @@
         open('Unsubscribed', 'You won’t receive further waitlist emails.')
         showMembership(false)
         signup.querySelector('form').reset()
+        if ('BroadcastChannel' in window) {
+          const changes = new BroadcastChannel('yamaji-membership')
+          changes.postMessage('unsubscribed')
+          changes.close()
+        }
       })
   }
   byId('wait-stop').onclick = () => linkAction(true)
