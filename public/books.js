@@ -41,7 +41,7 @@
   const colors=['#294c43','#a74a36','#496073','#95733c','#604958','#5b7050','#364559','#af6446','#305960','#776043','#85443e','#486551','#575168','#986334','#354a4d'];
   function bindBook(node,i){
     node.style.setProperty('--cloth',colors[i%colors.length]);
-    node.style.setProperty('--landscape',i%2?'url(yamaji-dusk.png)':'url(mountain-print.jpg)');
+    node.style.setProperty('--landscape',i%2?'url(yamaji-dusk.webp)':'url(mountain-print.webp)');
     node.innerHTML='<span class="spine"><strong lang="ja">'+lessons[i][1]+'</strong><small lang="ja">山路</small></span>'+
       '<span class="cover"><b>YAMAJI</b><strong lang="ja">'+lessons[i][1]+'</strong><small>'+subjects[i%size]+'</small></span><b class="rank">'+level(i)+'</b>';
   }

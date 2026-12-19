@@ -28,7 +28,7 @@
   background:
     linear-gradient(90deg, #061e18a8, #0d292135 67%),
     linear-gradient(#092b21a6 0%,#09251edb 46%, #09251eb5 63%,transparent 90%),
-    url(yamaji-dusk.png) center 64% / cover;
+    url(yamaji-dusk.webp) center 64% / cover;
   transform:translateY(var(--drift,0%));
 }
 .library-inner {

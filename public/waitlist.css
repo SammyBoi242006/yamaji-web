@@ -24,7 +24,7 @@
 .wait-sky::before {
   content: '';
   background: linear-gradient(110deg, #fff7ed66, transparent),
-              url(yamaji_wishlist_bg.jpg) center/cover;
+              url(yamaji_wishlist_bg.webp) center/cover;
   animation: sky 22s infinite alternate ease-in-out;
 }
 .wait-petals i {

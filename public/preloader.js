@@ -1,5 +1,10 @@
 (() => {
   const loader = document.querySelector('#preloader');
+  const indicator = loader.querySelector('[role="progressbar"]');
+  function showProgress(percent) {
+    indicator.textContent = percent + '%';
+    indicator.setAttribute('aria-valuenow', percent);
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = loader.querySelector('canvas').getContext('2d');
   const bridge = new Image(), sheet = new Image();
@@ -46,17 +51,17 @@
       if (ready) close();
       return;
     } else {
-      if (!running && ready && now - start >= 950) {
+      if (!running && ready && now - start >= 450) {
         running = true;
         distance = 0;
       }
-      const step = elapsed * (running ? .62 : .21);
+      const step = elapsed * (running ? .88 : .21);
       distance += step;
       x += step * direction;
       if (!running && ((x >= 850 && direction > 0) || (x <= 255 && direction < 0))) direction *= -1;
       if (running && (x >= 1020 || x <= 125)) {
         paint();
-        loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })
+        loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' })
           .finished.then(close, close);
         return;
       }
@@ -70,17 +75,28 @@
   }).catch(close);
 
   document.addEventListener('DOMContentLoaded', async () => {
-    const images = Array.from(document.images, img => {
-      img.loading = 'eager';
-      return img.decode();
-    });
+    const images = Array.from(document.images, img => img.decode());
     const audio = ['n1','n2','n3','n4','n5'].flatMap(level =>
       ['.mp3','-speak.mp3'].map(suffix => fetch(level + suffix).then(r => r.blob()))
     );
-    await Promise.allSettled([
+    const tasks = [
       new Promise(resolve => window.addEventListener('load', resolve, { once: true })),
       window.pagodaReady, document.fonts.ready, ...images, ...audio
-    ]);
+    ];
+    const frames = window.pagodaLoad ?? { total: 0, completed: 0 };
+    const total = tasks.length + frames.total;
+    let completed = 0;
+    function updateProgress() {
+      showProgress(Math.min(99, Math.floor(100 * (completed + frames.completed) / total)));
+    }
+    window.addEventListener('pagodaprogress', updateProgress);
+    updateProgress();
+    await Promise.allSettled(tasks.map(task => Promise.resolve(task).finally(() => {
+      completed++;
+      updateProgress();
+    })));
+    window.removeEventListener('pagodaprogress', updateProgress);
+    showProgress(100);
     ready = true;
     if (motion.matches && loader.open) close();
   }, { once: true });

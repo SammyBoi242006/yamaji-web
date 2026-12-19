@@ -11,6 +11,7 @@
   <link rel="preload" as="image" href="bridge.webp" fetchpriority="high">
   <link rel="preload" as="image" href="crossing.webp" fetchpriority="high">
   <link rel="preload" as="font" href="jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="fetch" href="frames/first.webp" crossorigin>
   <script defer src="scene.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="journey.css">
@@ -26,6 +27,7 @@
 <body>
   <dialog id="preloader" aria-label="Loading Yamaji">
     <canvas width="1140" height="460" aria-hidden="true"></canvas>
+    <span role="progressbar" aria-label="Page loaded" aria-valuenow="0">0%</span>
   </dialog>
   <script src="preloader.js"></script>
   <div id="top"><div class="hero">
@@ -118,11 +120,11 @@
       </div>
       <div class="tour" role="group" aria-label="Inside Yamaji" aria-roledescription="carousel">
         <div class="screens">
-          <div data-slot="0"><img loading="lazy" src="tour-recognition.webp" alt="Choose the meaning of 国 from four options."></div>
-          <div data-slot="1"><img loading="lazy" src="tour-writing.webp" alt="Trace 日 in stroke order."></div>
-          <div data-slot="2"><img loading="lazy" src="tour-grammar.webp" alt="Arrange Japanese words to form a sentence."></div>
-          <div data-slot="-2"><img loading="lazy" src="tour-reading.webp" alt="Read a Japanese passage about Yuki and answer a question about her plans."></div>
-          <div data-slot="-1"><img loading="lazy" src="tour-listening.webp" alt="Listen to an N1 passage and identify the writer&rsquo;s point."></div>
+          <div data-slot="0"><img src="tour-recognition.webp" alt="Choose the meaning of 国 from four options."></div>
+          <div data-slot="1"><img src="tour-writing.webp" alt="Trace 日 in stroke order."></div>
+          <div data-slot="2"><img src="tour-grammar.webp" alt="Arrange Japanese words to form a sentence."></div>
+          <div data-slot="-2"><img src="tour-reading.webp" alt="Read a Japanese passage about Yuki and answer a question about her plans."></div>
+          <div data-slot="-1"><img src="tour-listening.webp" alt="Listen to an N1 passage and identify the writer&rsquo;s point."></div>
         </div>
         <div class="tour-nav">
           <button aria-label="Previous app screen">Prev</button>
@@ -247,7 +249,7 @@
       </div>
       <div class="wait-pass" aria-hidden="true">
         <div>Founding pass <b>山路</b></div>
-        <div class="wait-art"><img src="pagoda_07_middle_layer_realistic.png" alt="" loading="lazy"><span lang="ja">山路<br>予約</span></div>
+        <div class="wait-art"><img src="pagoda_07_middle_layer_realistic.webp" alt=""><span lang="ja">山路<br>予約</span></div>
         <div><strong>Early cohort</strong><b>2026</b></div>
         <small>JLPT N5 → N1</small>
       </div>
@@ -255,7 +257,7 @@
   </section>
   <footer class="footer">
     <div class="footer__stage" aria-hidden="true">
-      <img src="footer-pagoda.jpg" alt="" loading="lazy" decoding="async">
+      <img src="footer-pagoda.webp" alt="" decoding="async">
     </div>
     <p class="footer__wordmark" aria-hidden="true">Yamaji</p>
     <div class="footer__fog" aria-hidden="true"></div>

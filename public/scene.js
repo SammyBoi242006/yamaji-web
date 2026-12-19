@@ -66,7 +66,9 @@ let decoding=0;
 let finishPreload;
 window.pagodaReady=new Promise(resolve=>{ finishPreload=resolve });
 decoder.onerror=()=>finishPreload();
-let nextSource=0;
+const pagodaLoad = { total: reduced.matches ? 1 : 121, completed: 0 };
+window.pagodaLoad = pagodaLoad;
+let groupsStarted = false;
 function draw() {
   let best=-1;
   for(const n of cache.keys()) {
@@ -77,20 +79,58 @@ function draw() {
   ctx.drawImage(cache.get(best),0,0);
   shown=best;
 }
-function download(n) {
-  busy.add(n);
-  fetch('frames/'+String(n+1).padStart(3,'0')+'.jpg')
-    .then(response=>{
-      if(!response.ok) throw Error(response.status);
-      return response.blob();
-    })
-    .then(blob=>sources.set(n,blob))
-    .catch(()=>failed.add(n))
-    .finally(()=>{busy.delete(n);fill()});
+async function requestFrameData(file) {
+  const response=await fetch('frames/'+file);
+  if(!response.ok) throw Error(response.status);
+  return response.arrayBuffer();
 }
+
+function received(n,blob) {
+  if(blob) sources.set(n,blob);
+  else failed.add(n);
+  pagodaLoad.completed++;
+  window.dispatchEvent(new Event('pagodaprogress'));
+  fill();
+}
+
+async function original(n) {
+  let blob;
+  try {
+    const data=await requestFrameData(String(n+1).padStart(3,'0')+'.jpg');
+    blob=new Blob([data],{type:'image/jpeg'});
+  } catch { /* Keep the nearest available frame on screen. */ }
+  received(n,blob);
+}
+
+async function downloadGroup(start) {
+  const frames=[];
+  try {
+    const data=await requestFrameData('group-'+start+'.bin');
+    const view=new DataView(data);
+    // A WebP's RIFF length excludes the first eight bytes.
+    let offset=0;
+    for(let i=0;i<10;i++) {
+      const size=view.getUint32(offset+4,true)+8;
+      if(size<12 || offset+size>data.byteLength || view.getUint32(offset)!==0x52494646)
+        throw Error('Invalid WebP group');
+      frames.push(new Blob([new Uint8Array(data,offset,size)],{type:'image/webp'}));
+      offset+=size;
+    }
+  } catch {
+    for(let n=start;n<start+10;n++) await original(n);
+    return;
+  }
+  frames.forEach((blob,i)=>received(start+i,blob));
+}
+
+function loadSequence() {
+  if(reduced.matches || groupsStarted) return;
+  groupsStarted=true;
+  for(let start=1;start<=120;start+=10) downloadGroup(start);
+}
+
 function fill() {
-  const total=reduced.matches?1:121;
-  if(sources.size+failed.size>=total && (shown>=0 || failed.has(wanted))) finishPreload();
+  if(pagodaLoad.completed>=pagodaLoad.total && (shown>=0 || failed.has(wanted))) finishPreload();
   const queue=[wanted];
   if(!reduced.matches) {
     for(let i=1;i<=12;i++){
@@ -105,14 +145,7 @@ function fill() {
       busy.add(n);
       decoding++;
       decoder.postMessage({n,blob:sources.get(n)});
-    } else if(busy.size-decoding<5) {
-      download(n);
     }
-  }
-  // Fill spare network slots without decoding distant frames.
-  while(nextSource<total && busy.size-decoding<5) {
-    const n=nextSource++;
-    if(!sources.has(n) && !busy.has(n) && !failed.has(n)) download(n);
   }
 }
 decoder.onmessage=({data:{n,frame,markers}})=>{
@@ -218,6 +251,8 @@ function resize(){
 }
 document.addEventListener('scroll',update,{passive:true});
 window.addEventListener('resize',resize);
-reduced.onchange=()=>{ position=0; resize() };
+reduced.onchange=()=>{ position=0; loadSequence(); resize() };
+requestFrameData('first.webp').then(data=>received(0,new Blob([data],{type:'image/webp'})),()=>original(0));
+loadSequence();
 document.fonts.ready.then(resize);
 resize();

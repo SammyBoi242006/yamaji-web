@@ -5,7 +5,7 @@
 }
 .journey-stage::before {
   content:""; position:absolute; width:100vw; left:50%; translate:-50% 0; inset-block:0; z-index:-1;
-  background:url(footer-pagoda.jpg) center 70% / cover;
+  background:url(footer-pagoda.webp) center 70% / cover;
   mask-image:linear-gradient(transparent 32%,#000 74%,transparent);
   opacity:.17; filter:grayscale(1); mix-blend-mode:multiply;
 }
