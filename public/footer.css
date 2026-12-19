@@ -1,7 +1,9 @@
-@font-face { font-family:Inter; src:url(inter.woff2) format("woff2"); font-weight:100 900; font-display:swap }
+﻿@font-face { font-family:Inter; src:url(inter.woff2) format("woff2"); font-weight:100 900; font-display:swap }
+#waitlist + .footer { box-shadow:0 -4px var(--footer-paper) }
+:root { --footer-paper:#f1f1ee }
 .footer {
   --u:min(100vw / 1440, 100svh / 672);
-  --paper:#f1f1ee;
+  --paper:var(--footer-paper);
   position:relative; min-height:100svh; overflow:hidden; isolation:isolate;
   color:#0c0c0c; background:var(--paper); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;

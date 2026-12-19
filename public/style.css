@@ -23,13 +23,6 @@ p { line-height: 1.6; color: #505247; text-wrap: pretty }
 button { background: var(--red); border: none; border-radius: 8px; color: white; padding: 15px 28px; cursor: pointer; transition: background .25s, transform .25s }
 button:hover { background: #89331f }
 button:active { transform: scale(.98) }
-#library { padding: 80px 0 44px; background: #ece9e1; color: var(--ink); text-align: center }
-#library h2 { color: var(--red) }
-dl { display: grid; grid-template-columns: repeat(4,1fr); padding: 44px 0 }
-dl div { display: flex; flex-direction: column-reverse; text-align: center; gap: 6px }
-dl div + div { border-left: 1px solid var(--rule) }
-dt { color: var(--ink); font-size: 15px }
-dd { margin: 0; font: 700 48px "Plus Jakarta Sans",sans-serif; letter-spacing: -.04em }
 .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8%; padding: 100px 0; border-bottom: 1px solid var(--rule) }
 #features { align-items: center }
 .study {
@@ -67,25 +60,13 @@ dialog p { white-space: pre-wrap; line-height: 2 }
 
 dialog p { white-space: pre-wrap; line-height: 2 }
 h2 { font-family: "Plus Jakarta Sans",sans-serif; font-weight: 750; letter-spacing: -.045em; line-height: 1.05 }
-.closing { background:#f4dbb2 url(mountain-print.jpg) center / cover; padding:8vw 0 }
-.closing h2 { font-size:clamp(32px,4.5vw,84px) }
-.closing h2 span { color:var(--red); font-size:.8em }
-.closing p { max-width:20em; margin:18px 0 26px; color:var(--ink) }
-#practice { border-radius:32px }
-#practice span { margin-left:18px }
 #faq { border-bottom:0 }
 #features h3 { font-size:19px }
-#library dd { font-size:clamp(44px,5vw,78px); font-variant-numeric:lining-nums }
 @supports (animation-timeline:view()) {
-  .closing { animation:pan linear both; animation-timeline:view() }
-  @keyframes pan { from { background-position:center 0% } to { background-position:center 100% } }
   details::details-content { interpolate-size:allow-keywords; height:0; overflow:clip; transition:height .3s ease,content-visibility .3s allow-discrete }
   details[open]::details-content { height:auto }
 }
 @media(max-width:760px){
-  .closing { padding:54px 0 58vw; background-size:170% auto; background-position:right bottom; background-repeat:no-repeat; animation:none }
-  .closing .wrap { text-align:center }
-  .closing p { margin-inline:auto }
   #faq h2 { margin-bottom:24px }
   .study { padding:42px 0 86px }
 }
@@ -133,10 +114,6 @@ article p { font-size:clamp(14px,1.12vw,20px); margin:.8em 0; color:#36322e }
   .tower { height:min(77%,59vw) }
 }
 @media(max-width:760px){
-  #library { padding:48px 0 20px }
-  dl { grid-template-columns:repeat(2,1fr); gap:28px 0; padding:30px 0 }
-  dl div:nth-child(3) { border:none }
-  #library dd { font-size:34px }
   .split { display:block; padding:55px 0 }
   .study { padding:42px 0 86px; margin-bottom:35px }
   header { height:65px; gap:13px }

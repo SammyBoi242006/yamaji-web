@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <radialGradient id="paper" cx=".49" cy=".48" r=".61">
+      <stop stop-color="#fffbe0"/>
+      <stop offset=".46" stop-color="#ffeab2"/>
+      <stop offset=".74" stop-color="#ffc675"/>
+      <stop offset=".9" stop-color="#df7737"/>
+      <stop offset="1" stop-color="#97351d"/>
+    </radialGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#6f210d" stop-opacity=".64"/>
+      <stop offset=".07" stop-color="#ffe599" stop-opacity=".18"/>
+      <stop offset=".24" stop-color="#fffddd" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#fffddd" stop-opacity="0"/>
+      <stop offset=".94" stop-color="#e46b1d" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#7b240a" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="lacquer">
+      <stop stop-color="#120e0d"/>
+      <stop offset=".09" stop-color="#372219"/>
+      <stop offset=".18" stop-color="#66422d"/>
+      <stop offset=".28" stop-color="#302018"/>
+      <stop offset=".58" stop-color="#20150f"/>
+      <stop offset=".9" stop-color="#100e0d"/>
+      <stop offset="1" stop-color="#432b1a"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#654021"/>
+      <stop offset=".23" stop-color="#f9ce7b"/>
+      <stop offset=".5" stop-color="#a87139"/>
+      <stop offset=".76" stop-color="#d5a65d"/>
+      <stop offset="1" stop-color="#6c3c1c"/>
+    </linearGradient>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".61 .87" numOctaves="3" stitchTiles="stitch" type="fractalNoise"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="body" d="M98 64C25 79 7 141 7 256S25 433 98 448Q200 457 302 448C375 433 393 371 393 256S375 79 302 64Q200 55 98 64Z"/>
+    <clipPath id="clip"><use xlink:href="#body"/></clipPath>
+    <g id="rib">
+      <path d="M0 2Q200 20 400 2" stroke="#fffbd0" stroke-width="2" opacity=".36"/>
+      <path d="M0 0Q200 18 400 0" stroke="#8c3915" stroke-width="1.4" opacity=".34"/>
+      <path d="M0 -2Q200 16 400 -2" stroke="#9b4013" stroke-width="3.5" opacity=".07"/>
+    </g>
+    <g id="ribs">
+      <use xlink:href="#rib"/>
+      <use xlink:href="#rib" y="13"/>
+      <use xlink:href="#rib" y="26"/>
+      <use xlink:href="#rib" y="39"/>
+      <use xlink:href="#rib" y="52"/>
+    </g>
+    <g id="cap">
+      <rect x="90" y="36" width="220" height="34" rx="7" fill="url(#lacquer)" stroke="#120d09" stroke-width="2"/>
+      <path d="M91 42H309M91 63H309" stroke="url(#brass)" stroke-width="1.4"/>
+      <rect x="84" y="65" width="232" height="9" rx="4" fill="url(#lacquer)" stroke="#170f0a"/>
+      <path d="M89 73H311" stroke="#fcaa4c" stroke-width="1.5"/>
+      <path d="M94 37H306" stroke="#90623e"/>
+      <g fill="url(#brass)">
+        <circle cx="105" cy="52" r="3"/><circle cx="295" cy="52" r="3"/>
+        <path d="M200 44L211 52 200 60 189 52Z"/>
+      </g>
+      <path d="M200 48L205 52 200 56 195 52Z" fill="#342214"/>
+    </g>
+  </defs>
+  <path d="M101 47Q200 -28 299 47" stroke="#130e09" stroke-width="7"/>
+  <path d="M101 44Q200 -30 299 44" stroke="url(#brass)" stroke-width="1.5"/>
+  <circle cx="200" cy="9" r="6" stroke="#c29351" stroke-width="3"/>
+  <use xlink:href="#body" fill="url(#paper)"/>
+  <g clip-path="url(#clip)">
+    <use xlink:href="#ribs" y="51"/>
+    <use xlink:href="#ribs" y="116"/>
+    <use xlink:href="#ribs" y="181"/>
+    <use xlink:href="#ribs" y="246"/>
+    <use xlink:href="#ribs" y="311"/>
+    <use xlink:href="#ribs" y="376"/>
+    <use xlink:href="#rib" y="441"/>
+    <path d="M0 76Q200 94 400 76M0 414Q200 432 400 414" stroke="#83290f" stroke-width="5" opacity=".58"/>
+    <rect width="400" height="500" fill="url(#edge)"/>
+    <rect width="400" height="500" filter="url(#fibres)" opacity=".31" style="mix-blend-mode:multiply"/>
+  </g>
+  <use xlink:href="#cap"/>
+  <use xlink:href="#cap" transform="translate(0 512) scale(1 -1)"/>
+  <circle cx="200" cy="483" r="7" stroke="url(#brass)" stroke-width="4"/>
+</svg>

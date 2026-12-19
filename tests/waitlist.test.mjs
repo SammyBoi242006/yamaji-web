@@ -8,6 +8,7 @@ const mock = (m) => emails.push(m)
 const e = {
   APP_URL: 'http://localhost',
   WAITLIST_ENABLED: 'true',
+  WELCOME_EMAIL_ENABLED: 'true',
   WAITLIST_TOKEN_SECRET: crypto.randomUUID(),
   RATE_LIMIT_HASH_SECRET: crypto.randomUUID(),
   ADMIN_SECRET: crypto.randomUUID(),
@@ -69,11 +70,16 @@ test('signup, cooldown, single use code, session and preferences', async () => {
   assert.equal((await signup(email)).status, 429)
   assert.equal(emails.length, 1)
   assert.equal(emails[0].to[0], email)
+  assert.match(emails[0].html, /<img src="http:\/\/localhost\/icon\.png"/)
   const token = link(),
     otp = code()
   assert.equal((await post('/verify', { email, code: 'AAAAA' })).status, 400)
   const r = await post('/verify', { email, code: otp })
   assert.equal(r.status, 200)
+  assert.equal(emails.length, 2)
+  assert.match(emails[1].subject, /Welcome to Yamaji/)
+  assert.equal(emails[1].to[0], email)
+  assert.match(emails[1].html, /<img src="http:\/\/localhost\/icon\.png"/)
   assert.match(r.headers.get('set-cookie'), /HttpOnly; Secure; SameSite=Strict/)
   assert.equal((await post('/verify', { token })).status, 400)
   const cookie = r.headers.get('set-cookie').split(';')[0]
@@ -87,6 +93,7 @@ test('signup, cooldown, single use code, session and preferences', async () => {
   assert.equal(await count('waitlist'), 1)
   assert.match(emails.at(-1).subject, /Manage/)
   assert.equal((await post('/verify', { token: link() })).status, 200)
+  assert.equal(emails.filter(m => m.subject.includes('Welcome')).length, 1)
 })
 test('resend rotates tokens and expired codes fail, GET never consumes a token', async () => {
   const address = 'two@example.org'

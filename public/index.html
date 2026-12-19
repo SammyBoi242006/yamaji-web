@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="journey.css">
   <script defer src="journey.js"></script>
   <link rel="stylesheet" href="books.css">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="library.js"></script>
   <link rel="stylesheet" href="footer.css">
   <link rel="stylesheet" href="waitlist.css">
   <script defer src="waitlist.js"></script>
@@ -71,42 +73,60 @@
     </main>
     </div>
   </div>
-  <section id="journey" aria-label="Japanese with Yamaji">
+  <section id="journey" aria-label="Explore Japanese lessons">
     <div class="journey-stage">
-      <canvas class="journey-art" aria-hidden="true"></canvas>
-      <div class="journey-chapters">
-        <div>
-          <h2>Speak Japanese<br><em>fluently.</em></h2>
-          <p>Listen to a sentence. Say it back. Let the rhythm of Japanese become second nature.</p>
-          <audio src="n5.mp3" preload="none"></audio>
-          <button class="phrase-play">Listen</button>
+      <div class="journey-copy">
+        <div class="chapters">
+          <div class="chapter">
+            <div class="label"><span lang="ja">学</span> Learn Japanese</div>
+            <h2>N5 to N1.<br><strong>100% free.</strong></h2>
+            <p>Learn hiragana and katakana, break kanji into radicals, and use new vocabulary and grammar in real sentences.</p>
+            <p>Every level is free. Practice a little each day and Yamaji will bring back the words you miss.</p>
+          </div>
+          <div class="chapter" aria-hidden="true">
+            <div class="label"><span lang="ja">書</span> Writing practice</div>
+            <h2>Stroke by<br><strong>stroke.</strong></h2>
+            <p>Start at the dot and trace <span lang="ja">日</span> in four strokes. Try writing it again from memory.</p>
+            <p>Now look at <span lang="ja">明</span> (bright). Can you spot <span lang="ja">日</span> (sun) beside <span lang="ja">月</span> (moon)? Familiar parts make new kanji easier to remember.</p>
+          </div>
+          <div class="chapter" aria-hidden="true">
+            <div class="label"><span lang="ja">文</span> Grammar</div>
+            <h2>Words to<br><strong>sentences.</strong></h2>
+            <p>Arrange words to build a sentence. Listen to it, then say it aloud to get a feel for the rhythm.</p>
+            <p>Try <span lang="ja">公園で食べます</span> (I eat at the park). The little particle <span lang="ja">で</span> tells you where the action happens.</p>
+          </div>
+          <div class="chapter" aria-hidden="true">
+            <div class="label"><span lang="ja">読</span> Reading</div>
+            <h2>Read for<br><strong>meaning.</strong></h2>
+            <p>Yuki is meeting a friend on Saturday. Where will they eat lunch? Read the short passage and look for clues.</p>
+            <p>Recognize <span lang="ja">公園で</span> (at the park)? You can answer the question even if a few words are still new.</p>
+          </div>
+          <div class="chapter" aria-hidden="true">
+            <div class="label"><span lang="ja">聴</span> Listening</div>
+            <h2>Train<br><strong>your ear.</strong></h2>
+            <p>Start with a short N5 sentence. Listen once for the meaning, then repeat it aloud, matching the speaker’s pauses.</p>
+            <p>By N1, you’ll listen for subtler clues, like whose perspective a speaker thinks is missing.</p>
+          </div>
         </div>
-        <div hidden>
-          <h2>Learn<br><em>faster.</em></h2>
-          <p>See the peaks in <span lang="ja">山</span>? That’s <span lang="ja">やま</span>, the word for mountain. Yamaji brings each kanji back for review while it’s still fresh.</p>
-        </div>
-        <div hidden>
-          <h2>Aim for <em>full marks</em><br>on the JLPT.</h2>
-          <p>Practice at every level from N5 to N1. Try three N5 questions now and see what you remember.</p>
-        </div>
+        <button class="try-journey" aria-haspopup="dialog">Try a free lesson <span aria-hidden="true">→</span></button>
+        <small>Optional third-party books may cost extra. Pricing is still undecided.</small>
       </div>
-      <div class="lesson-faces">
-        <div class="spoken-line">
-          <div lang="ja"><ruby>山<rt>やま</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>川<rt>かわ</rt></ruby>があります。</div>
-          <p>There’s a river at the foot of the mountain.</p>
+      <div class="tour" role="group" aria-label="Inside Yamaji" aria-roledescription="carousel">
+        <div class="screens">
+          <div data-slot="0"><img loading="lazy" src="tour-recognition.webp" alt="Choose the meaning of 国 from four options."></div>
+          <div data-slot="1"><img loading="lazy" src="tour-writing.webp" alt="Trace 日 in stroke order."></div>
+          <div data-slot="2"><img loading="lazy" src="tour-grammar.webp" alt="Arrange Japanese words to form a sentence."></div>
+          <div data-slot="-2"><img loading="lazy" src="tour-reading.webp" alt="Read a Japanese passage about Yuki and answer a question about her plans."></div>
+          <div data-slot="-1"><img loading="lazy" src="tour-listening.webp" alt="Listen to an N1 passage and identify the writer&rsquo;s point."></div>
         </div>
-        <div class="peak-reading" lang="ja" hidden>山<span>やま</span></div>
-        <div class="journey-test" hidden>
-          <div class="lesson-kicker"></div>
-          <div class="test-prompt" aria-live="polite"></div>
-          <div class="test-options"></div>
-          <div class="test-note" role="status"></div>
+        <div class="tour-nav">
+          <button aria-label="Previous app screen">←</button>
+          <div class="tour-position">
+            <span aria-live="polite" aria-atomic="true">Kanji recognition</span>
+            <div class="tour-progress" aria-hidden="true"></div>
+          </div>
+          <button aria-label="Next app screen">→</button>
         </div>
-      </div>
-      <div class="journey-steps" role="group" aria-label="Lesson stages">
-        <button aria-pressed="true">Speak</button>
-        <button aria-pressed="false">Learn</button>
-        <button aria-pressed="false">JLPT</button>
       </div>
     </div>
   </section>
@@ -134,14 +154,37 @@
       <button class="next-book" aria-label="Next scroll">→</button>
     </div>
   </section>
-  <section id="library" aria-label="Study library">
-    <h2>Study library</h2>
-    <dl class="wrap">
-      <div><dt>Kanji</dt><dd>2,680</dd></div>
-      <div><dt>Vocabulary words</dt><dd>7,811</dd></div>
-      <div><dt>Grammar patterns</dt><dd>526</dd></div>
-      <div><dt>Radicals</dt><dd>214</dd></div>
-    </dl>
+  <section id="library" aria-labelledby="library-heading">
+    <div class="library-stage">
+      <div class="library-landscape" aria-hidden="true"></div>
+      <div class="library-inner">
+        <div class="library-index">
+          <h2 id="library-heading">Study library</h2>
+          <p>Follow a radical from its first appearance in a kanji to a sentence you can read.</p>
+          <div class="library-topics" role="group" aria-label="Explore the study library">
+            <button aria-pressed="true"><span lang="ja">部首</span>Radicals<b>214</b></button>
+            <button aria-pressed="false"><span lang="ja">漢字</span>Kanji<b>2,680</b></button>
+            <button aria-pressed="false"><span lang="ja">語彙</span>Vocabulary<b>7,811</b></button>
+            <button aria-pressed="false"><span lang="ja">文法</span>Grammar patterns<b>526</b></button>
+          </div>
+        </div>
+        <div class="library-demo" role="group" aria-label="Study examples">
+          <div class="library-lantern">
+            <span class="library-seal" aria-hidden="true" lang="ja">山路</span>
+            <div class="library-example" aria-live="polite" aria-atomic="true">
+              <div class="library-ink" lang="ja">木</div>
+              <div class="library-reading" lang="ja">き</div>
+              <strong>Tree</strong>
+            </div>
+          </div>
+          <div class="library-controls">
+            <button aria-label="Previous example">←</button>
+            <span>Example 1 of 3</span>
+            <button aria-label="Next example">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   <section class="wrap split" id="features">
     <div class="study">
@@ -171,13 +214,6 @@
       <details><summary>Can I start with no Japanese?</summary><p>Yes. Start with hiragana and katakana. The study cards show how to draw each character, stroke by stroke.</p></details>
       <details><summary>Which JLPT levels does Yamaji cover?</summary><p>The guided course starts at N5. The library and practice tools cover N5 through N1. Yamaji is independent, and its level groupings are estimates for study.</p></details>
       <details><summary>How can I track my progress?</summary><p>Check your study streak, time spent practicing, and accuracy by subject. Your journal keeps a dated history of completed sessions on your device.</p></details>
-    </div>
-  </section>
-  <section class="closing">
-    <div class="wrap">
-      <h2>Remember <span lang="ja">山</span>?</h2>
-      <p>Test yourself on three kanji from the study cards.</p>
-      <button id="practice">Take the quiz <span aria-hidden="true">→</span></button>
     </div>
   </section>
   <section id="waitlist" aria-labelledby="wait-heading">
@@ -315,6 +351,22 @@
       <button class="wait-link" type="button" id="wait-stop">Unsubscribe</button>
     </form>
     <p class="wait-feedback" role="status"></p>
+  </dialog>
+  <dialog id="journey-lesson" aria-labelledby="journey-title">
+    <form method="dialog"><button aria-label="Close lesson">×</button></form>
+    <div class="label">N5 · Listen and repeat</div>
+    <h2 id="journey-title">Mountains and rivers</h2>
+    <p lang="ja"><ruby>山<rt>やま</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>川<rt>かわ</rt></ruby>があります。</p>
+    <p>There’s a river at the foot of the mountain.</p>
+    <audio src="n5.mp3" preload="none"></audio>
+    <button class="phrase-play">Listen</button>
+    <p>See the three peaks in 山? That’s <span lang="ja">やま</span>, the word for mountain. Listen once, then say the sentence aloud.</p>
+        <div class="journey-test">
+          <div class="lesson-kicker"></div>
+          <div class="test-prompt" aria-live="polite"></div>
+          <div class="test-options"></div>
+          <div class="test-note" role="status"></div>
+        </div>
   </dialog>
 </body>
 </html>

@@ -120,7 +120,7 @@ function template(e: Env, kind: string, to: string, links: Awaited<ReturnType<ty
   const intro = launch
     ? 'Practice everyday Japanese with guided lessons, daily reviews and JLPT exercises.'
     : welcome
-      ? 'Your place is confirmed. We’ll email you when Yamaji launches.'
+      ? 'You’re on the Yamaji waitlist! We’ll email you as soon as Yamaji launches. Get ready to practice everyday conversations, build your reading and listening skills, and prepare for the JLPT.'
       : 'Someone requested Yamaji waitlist access with this email. If it wasn’t you, ignore this message.'
   const extra =
     launch || welcome
@@ -145,7 +145,11 @@ function template(e: Env, kind: string, to: string, links: Awaited<ReturnType<ty
     '\n\n',
   )
   const html =
-    '<div style="font:16px/1.6 Arial;color:#32251e;background:#faf6ee;padding:36px"><b style="color:#aa321f">山路　Yamaji</b><h2>' +
+    '<div style="font:16px/1.6 Arial;color:#32251e;background:#faf6ee;padding:28px;max-width:560px;margin:auto">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="' +
+    escape(e.APP_URL + '/icon.png') +
+    '" alt="山路" width="52" height="52" style="display:block;border:0"></td>' +
+    '<td style="padding-left:12px;font:bold 28px Georgia,serif;color:#aa321f">Yamaji</td></tr></table><h2>' +
     subject +
     '</h2><p>' +
     intro +
@@ -488,6 +492,8 @@ export async function handle(
         welcome: e.WELCOME_EMAIL_ENABLED === 'true',
       })
       if (result.error) return fail('invalid')
+      if (e.WELCOME_EMAIL_ENABLED === 'true')
+        background(drain(e, db, 1, mock).catch(() => log('worker_failure')))
       log('verified')
       return json(result, 200, pass)
     }

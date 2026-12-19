@@ -1,4 +1,4 @@
-﻿#waitlist {
+#waitlist {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -6,26 +6,26 @@
   padding: 112px 6%;
   display: grid;
   place-items: center;
-  background: var(--paper);
+  background: linear-gradient(var(--paper) 35%, var(--footer-paper) 65%);
 }
 .wait-sky,
-.wait-petals,
-#waitlist:before {
+.wait-sky::before,
+.wait-petals {
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
 }
-.wait-sky {
-  background: url(yamaji_wishlist_bg.jpg) center/cover;
-  animation: sky 22s infinite alternate ease-in-out;
-  z-index: -2;
+.wait-sky,
+.wait-petals {
+  z-index: -1;
+  overflow: hidden;
+  mask: linear-gradient(transparent 1%, #0002 5%, #000 22% 68%, #000b 79%, #0002 94%, transparent 99%) no-repeat;
 }
-#waitlist:before {
+.wait-sky::before {
   content: '';
-  background:
-    linear-gradient(var(--paper), transparent 17% 82%, #f1f1ee),
-    linear-gradient(110deg, #fff7ed66, transparent);
+  background: linear-gradient(110deg, #fff7ed66, transparent),
+              url(yamaji_wishlist_bg.jpg) center/cover;
+  animation: sky 22s infinite alternate ease-in-out;
 }
 .wait-petals i {
   position: absolute;

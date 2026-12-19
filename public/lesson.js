@@ -49,7 +49,6 @@ function start() {
 
 document.querySelector('#try').onclick = start;
 document.querySelector('#sample').onclick = start;
-document.querySelector('#practice').onclick = start;
 document.querySelector('#footer-lesson').onclick = start;
 
 next.onclick = () => {
