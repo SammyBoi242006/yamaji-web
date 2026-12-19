@@ -1,4 +1,4 @@
-const quiz = document.querySelector('dialog');
+const quiz = document.querySelector('#question').closest('dialog');
 const cards = [
   ['山', 'やま', 'Mountain', 'River', 'Tree'],
   ['川', 'かわ', 'River', 'Moon', 'Mountain'],

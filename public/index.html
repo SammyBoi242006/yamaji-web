@@ -8,7 +8,8 @@
   <link rel="canonical" href="https://yamaji.app/">
   <link rel="icon" href="/icon.png">
   <meta property="og:image" content="https://yamaji.app/yamaji-dusk.png">
-  <link rel="preload" as="image" href="frames/001.jpg">
+  <link rel="preload" as="image" href="bridge.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="crossing.webp" fetchpriority="high">
   <link rel="preload" as="font" href="jakarta.woff2" type="font/woff2" crossorigin>
   <script defer src="scene.js"></script>
   <link rel="stylesheet" href="style.css">
@@ -23,6 +24,10 @@
   <script defer src="lesson.js"></script>
 </head>
 <body>
+  <dialog id="preloader" aria-label="Loading Yamaji">
+    <canvas width="1140" height="460" aria-hidden="true"></canvas>
+  </dialog>
+  <script src="preloader.js"></script>
   <div id="top"><div class="hero">
     <div class="landscape" aria-hidden="true">
       <div class="sun"></div>

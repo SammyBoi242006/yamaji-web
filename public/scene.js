@@ -63,6 +63,10 @@ const cache=new Map(), sources=new Map(), busy=new Set(), failed=new Set();
 const decoder=new Worker('frames.js');
 const pins=[];
 let decoding=0;
+let finishPreload;
+window.pagodaReady=new Promise(resolve=>{ finishPreload=resolve });
+decoder.onerror=()=>finishPreload();
+let nextSource=0;
 function draw() {
   let best=-1;
   for(const n of cache.keys()) {
@@ -73,7 +77,20 @@ function draw() {
   ctx.drawImage(cache.get(best),0,0);
   shown=best;
 }
+function download(n) {
+  busy.add(n);
+  fetch('frames/'+String(n+1).padStart(3,'0')+'.jpg')
+    .then(response=>{
+      if(!response.ok) throw Error(response.status);
+      return response.blob();
+    })
+    .then(blob=>sources.set(n,blob))
+    .catch(()=>failed.add(n))
+    .finally(()=>{busy.delete(n);fill()});
+}
 function fill() {
+  const total=reduced.matches?1:121;
+  if(sources.size+failed.size>=total && (shown>=0 || failed.has(wanted))) finishPreload();
   const queue=[wanted];
   if(!reduced.matches) {
     for(let i=1;i<=12;i++){
@@ -89,16 +106,13 @@ function fill() {
       decoding++;
       decoder.postMessage({n,blob:sources.get(n)});
     } else if(busy.size-decoding<5) {
-      busy.add(n);
-      fetch('frames/'+String(n+1).padStart(3,'0')+'.jpg')
-        .then(response=>{
-          if(!response.ok) throw Error(response.status);
-          return response.blob();
-        })
-        .then(blob=>sources.set(n,blob))
-        .catch(()=>failed.add(n))
-        .finally(()=>{busy.delete(n);fill()});
+      download(n);
     }
+  }
+  // Fill spare network slots without decoding distant frames.
+  while(nextSource<total && busy.size-decoding<5) {
+    const n=nextSource++;
+    if(!sources.has(n) && !busy.has(n) && !failed.has(n)) download(n);
   }
 }
 decoder.onmessage=({data:{n,frame,markers}})=>{
@@ -108,7 +122,7 @@ decoder.onmessage=({data:{n,frame,markers}})=>{
     cache.set(n,frame);
     pins[n]=markers;
   }
-  else failed.add(n);
+  else { sources.delete(n); failed.add(n); }
   if(cache.size>22) {
     const farthest=[...cache.keys()].sort((a,b)=>Math.abs(b-wanted)-Math.abs(a-wanted))[0];
     cache.get(farthest).close();
